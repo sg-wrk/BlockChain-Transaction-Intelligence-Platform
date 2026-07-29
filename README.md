@@ -1,4 +1,4 @@
-# BlockVision (LBG Hack 2026)
+# B-Vision – AI-powered Transaction Investigation Platform
 
 **Enterprise-grade, deterministic-first transaction investigation platform** for blockchain compliance and financial crime detection.
 
