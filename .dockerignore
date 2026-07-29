@@ -1,0 +1,38 @@
+# Keep the Docker build context small and fast.
+.git
+.gitignore
+
+# Python
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Node / Next.js
+**/node_modules
+**/.next
+**/out
+
+# Local env + secrets
+.env
+.env.local
+.env.*.local
+
+# Runtime-generated data (recreated by the seed script)
+sample_data/generated/*
+!sample_data/generated/.gitkeep
+
+# Fabric crypto material / keys
+infrastructure/fabric/organizations
+**/keystore
+**/*.pem
+fabric_crypto
+
+# Docs and editor cruft not needed inside images
+docs
+*.md
+.vscode
+.DS_Store
+Thumbs.db

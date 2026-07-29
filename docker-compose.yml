@@ -1,0 +1,125 @@
+services:
+  # Single-container Hyperledger Fabric network (Microfab). It boots an
+  # orderer + peer + CA for one org and exports the crypto material to a shared
+  # volume that the gateway uses to connect. Chosen for simplicity: a full
+  # Fabric network in one container instead of ~6 separate services.
+  fabric-network:
+    image: ghcr.io/hyperledger-labs/microfab:latest
+    container_name: bti-fabric-network
+    environment:
+      MICROFAB_CONFIG: >-
+        {
+          "endorsing_organizations": [{ "name": "org1" }],
+          "channels": [
+            { "name": "mychannel", "endorsing_organizations": ["org1"] }
+          ],
+          "capability_level": "V2_5"
+        }
+      FABRIC_LOGGING_SPEC: info
+    ports:
+      - "8080:8080"
+    volumes:
+      - fabric_crypto:/home/microfab/data
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/ak/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+
+  # REST facade over the Fabric Gateway SDK. The Python backend talks plain HTTP
+  # to this service.
+  fabric-gateway:
+    build:
+      context: .
+      dockerfile: infrastructure/fabric/gateway/Dockerfile
+    container_name: bti-fabric-gateway
+    environment:
+      PORT: 3001
+      CHANNEL_NAME: mychannel
+      CHAINCODE_NAME: transaction-intelligence
+      MSP_ID: org1MSP
+      PEER_ENDPOINT: fabric-network:2004
+      PEER_HOST_ALIAS: org1peer-api.127-0-0-1.nip.io
+      CRYPTO_PATH: /fabric/crypto
+      CERT_DIR: /fabric/crypto/admin-org1/signcerts
+      KEY_DIR: /fabric/crypto/admin-org1/keystore
+      GATEWAY_TLS_ENABLED: "false"
+    ports:
+      - "3001:3001"
+    volumes:
+      - fabric_crypto:/fabric/crypto:ro
+    depends_on:
+      fabric-network:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16
+    container_name: bti-postgres
+    environment:
+      POSTGRES_DB: bti
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bti"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: bti-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: bti-backend
+    environment:
+      AI_MODE: ${AI_MODE:-gemini_flash}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@postgres:5432/bti}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      FABRIC_GATEWAY_URL: ${FABRIC_GATEWAY_URL:-http://fabric-gateway:3001}
+      WAREHOUSE_MODE: ${WAREHOUSE_MODE:-postgres}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+      FIELD_ENCRYPTION_PASSPHRASE: ${FIELD_ENCRYPTION_PASSPHRASE:-bti-demo-local-passphrase}
+    ports:
+      - "8000:8000"
+    depends_on:
+      fabric-gateway:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: bti-frontend
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  redis_data:
+  fabric_crypto:
