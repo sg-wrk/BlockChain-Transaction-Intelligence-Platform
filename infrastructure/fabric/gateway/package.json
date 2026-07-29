@@ -1,0 +1,18 @@
+{
+  "name": "fabric-gateway-rest",
+  "version": "1.0.0",
+  "description": "Thin REST facade over the Hyperledger Fabric Gateway so the Python backend can create wallets / transactions and read the ledger over plain HTTP.",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.10.9",
+    "@hyperledger/fabric-gateway": "^1.5.1",
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,49 @@
+rules:
+  R-01:
+    title: Off-Hours Activity
+    description: Transaction activity is outside the customer's expected operating window.
+    score: 30
+    severity: HIGH
+    source: current_tx
+  R-02:
+    title: Full-Balance Withdrawal
+    description: Transaction amount is at least 98 percent of the available balance.
+    score: 40
+    severity: CRITICAL
+    source: current_tx
+  R-03:
+    title: Multi-Tx Cycling
+    description: Cycling activity is supported by at least three transactions in the history window.
+    score: 30
+    severity: HIGH
+    source: history_window
+  R-04:
+    title: Reconciliation Break
+    description: A reconciliation-break pattern has previously occurred in the history window.
+    score: 45
+    severity: CRITICAL
+    source: history_window
+  R-05:
+    title: Unrecognised Oracle
+    description: Transaction references an oracle that is not recognised by the approved registry.
+    score: 35
+    severity: HIGH
+    source: current_tx
+  R-06:
+    title: Near-Threshold Deposit
+    description: Transaction amount exceeds 95 percent of the customer's daily limit.
+    score: 10
+    severity: LOW
+    source: current_tx
+  R-07:
+    title: Duplicate PO Reference
+    description: A duplicate purchase-order reference exists in the history window.
+    score: 20
+    severity: MEDIUM
+    source: history_window
+  R-08:
+    title: Mint Failure
+    description: The transaction's associated mint operation failed.
+    score: 40
+    severity: CRITICAL
+    source: current_tx

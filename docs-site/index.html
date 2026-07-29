@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockVision — Docs</title>
+  <meta name="description" content="Interactive documentation: problem, solution, architecture (HLD/LLD), core logic, data model, API, services and setup guide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- ===================== Header ===================== -->
+  <header class="site-header">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="brand" href="#overview" data-nav="overview">
+      <span class="logo">B</span>
+      <span class="brand-text"><small>Enterprise DLT Compliance</small><b>BlockVision</b></span>
+    </a>
+    <span class="version-badge" id="versionBadge">v0.0.0</span>
+    <div class="header-spacer"></div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="text" placeholder="Search docs…" autocomplete="off" />
+    </div>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- ===================== Diagram zoom modal ===================== -->
+  <div class="diagram-modal" id="diagramModal" role="dialog" aria-modal="true" aria-label="Diagram viewer">
+    <div class="dm-toolbar">
+      <span class="dm-title" id="dmTitle">Diagram</span>
+      <button class="dm-btn" id="dmZoomOut" aria-label="Zoom out" title="Zoom out (−)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6"/></svg>
+      </button>
+      <span class="dm-zoom-level" id="dmZoomLevel">100%</span>
+      <button class="dm-btn" id="dmZoomIn" aria-label="Zoom in" title="Zoom in (+)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
+        ke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+      </button>
+      <button class="dm-btn" id="dmReset" aria-label="Reset zoom" title="Reset (0)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 1 3 6.7"/><path d="M3 12V7m0 5h5"/></svg>
+      </button>
+      <button class="dm-btn dm-close" id="dmClose" aria-label="Close" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dm-viewport" id="dmViewport">
+      <div class="dm-stage" id="dmStage"></div>
+    </div>
+    <div class="dm-hint">Scroll or +/− to zoom · drag to pan · double-click to reset · Esc to close</div>
+  </div>
+
+  <div class="layout">
+    <!-- ===================== Sidebar ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <nav id="nav">
+        <div class="nav-group">
+          <h4>Getting Started</h4>
+          <a class="nav-link" data-nav="overview"><span class="dot"></span>Overview</a>
+          <a class="nav-link" data-nav="problem"><span class="dot"></span>Problem Statement</a>
+          <a class="nav-link" data-nav="solution"><span class="dot"></span>Solution</a>
+          <a class="nav-link" data-nav="coverage"><span class="dot"></span>Requirement Coverage</a>
+          <a class="nav-link" data-nav="setup"><span class="dot"></span>Setup Guide</a>
+          <a class="nav-link" data-nav="demodataset"><span class="dot"></span>Demo Dataset</a>
+        </div>
+        <div class="nav-group">
+          <h4>Architecture</h4>
+          <a class="nav-link" data-nav="hld"><span class="dot"></span>High-Level Design</a>
+          <a class="nav-link" data-nav="lld"><span class="dot"></span>Low-Level Design</a>
+          <a class="nav-link" data-nav="services"><span class="dot"></span>Services</a>
+        </div>
+        <div class="nav-group">
+          <h4>Concepts</h4>
+          <a class="nav-link" data-nav="personas"><span class="dot"></span>User Personas</a>
+          <a class="nav-link" data-nav="blockchainbank"><span class="dot"></span>Blockchain × Bank</a>
+          <a class="nav-link" data-nav="bankingfit"><span class="dot"></span>Where We Fit</a>
+          <a class="nav-link" data-nav="enterprise"><span class="dot"></span>Demo → Enterprise</a>
+          <a class="nav-link" data-nav="judgeqa"><span class="dot"></span>Scale, Cost & Edge</a>
+        </div>
+        <div class="nav-group">
+          <h4>Core Logic</h4>
+          <a class="nav-link" data-nav="rules"><span class="dot"></span>Rules Engine</a>
+          <a class="nav-link" data-nav="risk"><span class="dot"></span>Risk Scoring</a>
+          <a class="nav-link" data-nav="falsepos"><span class="dot"></span>False Positives Control</a>
+          <a class="nav-link" data-nav="reconciliation"><span class="dot"></span>Reconciliation</a>
+          <a class="nav-link" data-nav="narrative"><span class="dot"></span>AI Narrative</a>
+        </div>
+        <div class="nav-group">
+          <h4>Reference</h4>
+          <a class="nav-link" data-nav="datamodel"><span class="dot"></span>Data Model</a>
+          <a class="nav-link" data-nav="api"><span class="dot"></span>API Reference</a>
+          <a class="nav-link" data-nav="changelog"><span class="dot"></span>Changelog</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ===================== Content ===================== -->
+    <main class="content" id="content">
+      <p class="no-results" id="noResults">No sections match your search.</p>
+
+      <!-- ===== OVERVIEW ===== -->
+      <section class="section" id="overview" data-title="Overview">
+        <div class="hero">
+          <div class="eyebrow">◆ Documentation</div>
+          <h1>BlockVision</h1>
+          <p class="lead">A platform you can run locally that turns raw blockchain
+          transactions into <strong>clear, auditable compliance write-ups</strong>. Rules decide
+          the risk first, AI only explains it, and every finding links back to evidence.</p>
+          <div class="pills">
+            <span class="pill primary">Hyperledger Fabric</span>
+            <span class="pill">FastAPI</span>
+            <span class="pill">Next.js</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill accent">Gemini Flash AI</span>
+            <span class="pill">Docker Compose</span>
+          </div>
+        </div>
+
+        <div class="grid cols-4" style="margin-bottom:28px">
+          <div class="card stat"><div class="num">8</div><div class="lbl">Deterministic rules</div></div>
+          <div class="card stat"><div class="num">4</div><div class="lbl">Independent risk models</div></div>
+          <div class="card stat"><div class="num">6</div><div class="lbl">Containerised services</div></div>
+          <div class="card stat"><div class="num">100%</div><div class="lbl">Evidence-traceable</div></div>
+        </div>
+
+        <h2>What this project does</h2>
+        <p>Compliance teams at a bank need to know, for any blockchain transaction: <em>is this
+        suspicious, why, and what should I do about it?</em> This platform answers that
+        question deterministically, attaches machine-readable evidence to every decision, and
+        then generates a plain-English explanation tailored to the reader (compliance officer,
+        relationship manager, auditor, or FCA examiner).</p>
+
+        <div class="grid cols-3">
+          <div class="card feature"><div class="ic">⚖️</div><h3>Deterministic first</h3><p>Rules produce the score and severity. AI never changes them — it only explains.</p></div>
+          <div class="card feature"><div class="ic">🔍</div><h3>Fully auditable</h3><p>Every finding maps to a transaction, a rule, its evidence, and a score contribution.</p></div>
+          <div class="card feature"><div class="ic">🔗</div><h3>On-chain grounded</h3><p>Hyperledger Fabric is the source of settlement truth, reconciled against off-chain books.</p></div>
+          <div class="card feature"><div class="ic">🧠</div><h3>Role-aware AI</h3><p>Gemini Flash (latest) generates audience-specific narratives with strict deterministic guardrails and template fallback.</p></div>
+          <div class="card feature"><div class="ic">📊</div><h3>Four-risk view</h3><p>Transaction, behaviour, customer, and overall investigation risk are computed independently.</p></div>
+          <div class="card feature"><div class="ic">📦</div><h3>One command up</h3><p>Everything runs via Docker Compose — no manual installs of Python, Node, or a database.</p></div>
+        </div>
+
+        <div class="callout tip"><b>New here?</b> Jump to the <a data-nav="setup">Setup Guide</a> to get it running,
+        or read the <a data-nav="problem">Problem Statement</a> for the “why”.</div>
+      </section>
+
+      <!-- ===== PROBLEM ===== -->
+      <section class="section" id="problem" data-title="Problem Statement">
+        <div class="eyebrow">◆ Why this exists</div>
+        <h1>Problem Statement</h1>
+        <p class="lead">Blockchain settlement is transparent but <strong>illegible</strong>. Raw transactions
+        are hex blobs with no business context, and compliance teams can't act on them.</p>
+
+        <div class="callout info">
+          <b>Official brief — PS&nbsp;#23 · BlockVision.</b>
+          <em>"Making on-chain activity readable and auditable for non-developers."</em>
+          Every blockchain transaction is cryptographically precise but completely illegible (raw hex,
+          encoded parameters, contract addresses). The compliance officer, auditor, relationship manager
+          and FCA examiner who need to understand what happened <strong>cannot read any of it</strong>.
+          Etherscan tells you <em>what</em> happened technically — not <em>why</em> it matters, <em>who</em>
+          was involved in business terms, or <em>what a compliance officer should do next</em>. This project
+          fills that <strong>final gap</strong>: it <strong>decodes each transaction the same way every time</strong>,
+          then uses <strong>AI to explain it in plain words</strong>.
+        </div>
+
+        <h2>The scenario we solve</h2>
+        <div class="callout">
+          <p>A compliance officer receives an <strong>FCA query</strong> about a series of transactions on the
+          <strong>Digital Passbook</strong> contract over the <strong>past 30 days</strong>. Answering it today
+          requires a developer to manually decode raw blockchain data and write a query —
+          <strong>likely several days</strong>.</p>
+          <p style="margin-bottom:0">Our tool lets the compliance officer query the system <strong>self-service</strong>,
+          receive <strong>plain-English narratives calibrated to their role</strong>, and export a
+          <strong>formatted regulatory pack in minutes</strong> — no developer required.</p>
+        </div>
+
+        <div class="grid cols-3" style="margin:22px 0">
+          <div class="card stat"><div class="num" style="font-size:15px">Days → Minutes</div><div class="lbl">Developer decode vs. self-service</div></div>
+          <div class="card stat"><div class="num" style="font-size:15px">4 roles</div><div class="lbl">One tx, four calibrated narratives</div></div>
+          <div class="card stat"><div class="num" style="font-size:15px">Decode + Narrate</div><div class="lbl">Deterministic core, probabilistic last mile</div></div>
+        </div>
+
+        <h2>The pain</h2>
+        <div class="grid cols-2">
+          <div class="card feature"><div class="ic">🕳️</div><h3>No business context</h3><p>A raw transaction shows addresses, amounts and gas — not <em>who</em>, <em>why</em>, or <em>whether it breaks policy</em>.</p></div>
+          <div class="card feature"><div class="ic">🌊</div><h3>Alert fatigue</h3><p>Naive scoring saturates: every active customer looks “100/100 critical”, so nothing stands out.</p></div>
+          <div class="card feature"><div class="ic">🧾</div><h3>Audit gaps</h3><p>Regulators demand that every decision be explainable and traceable to evidence — spreadsheets can't.</p></div>
+          <div class="card feature"><div class="ic">🤖</div><h3>Opaque AI</h3><p>Letting an LLM decide risk is unauditable and non-deterministic — unacceptable for regulated finance.</p></div>
+        </div>
+
+        <h2>What a good solution must guarantee</h2>
+        <ul>
+          <li><strong>Determinism</strong> — the same transaction always yields the same score and severity.</li>
+          <li><strong>Traceability</strong> — every displayed finding maps back to a rule and its evidence payload.</li>
+          <li><strong>Separation of concerns</strong> — AI explains; it never computes or alters risk.</li>
+          <li><strong>On-chain grounding</strong> — the ledger is the source of truth, reconciled against the bank's books.</li>
+          <li><strong>Local-first & reproducible</strong> — runs on a laptop, no paid dependencies, one command.</li>
+        </ul>
+      </section>
+
+      <!-- ===== SOLUTION ===== -->
+      <section class="section" id="solution" data-title="Solution">
+        <div class="eyebrow">◆ The approach</div>
+        <h1>Solution</h1>
+        <p class="lead">A pipeline that <strong>resolves → decodes → enriches → detects → scores → narrates → persists</strong>,
+        with a firm wall between the rules that decide risk and the AI that explains it.</p>
+
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart LR
+    A["User searches transaction hash"] --> B[FastAPI API]
+    B --> C[Fabric Adapter]
+    C -->|ledger record| D[Decoder]
+    D --> E["Enricher — client + oracle + ledger"]
+    E --> F["Rule Engine (R-01 … R-08)"]
+  F --> G["Risk Scorer — tx + behaviour + customer + overall"]
+    G --> H["AI Narrator (audience-aware)"]
+    G --> I[("PostgreSQL warehouse")]
+    H --> I
+    I --> J["Dashboard — score · rules · evidence · narrative"]
+    classDef core fill:#1b2a52,stroke:#6d8bff,color:#e6ecff;
+    classDef ai fill:#123b34,stroke:#2dd4bf,color:#e6ecff;
+    class F,G core; class H ai;
+          </pre>
+          <div class="caption">End-to-end runtime flow — deterministic core (blue) computes risk; AI (teal) only explains.</div>
+        </div>
+
+        <h2>Design decisions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Decision</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Rules before AI</strong></td><td>Regulators need deterministic, reproducible decisions. AI output is downstream and read-only.</td></tr>
+              <tr><td><strong>Four independent risk models</strong></td><td>Transaction, behaviour, customer, and overall investigation risk answer different questions and are blended transparently.</td></tr>
+              <tr><td><strong>Normalised customer risk</strong></td><td>Weighted average of normalised signals stays bounded 0–100 and keeps discriminating at high volume.</td></tr>
+              <tr><td><strong>Fabric behind a REST gateway</strong></td><td>Hides all DLT complexity so the backend just does HTTP — and a first-timer never touches raw Fabric.</td></tr>
+              <tr><td><strong>Graceful offline fallback</strong></td><td>If the ledger/DB is down, the app serves sample data so demos never break.</td></tr>
+              <tr><td><strong>Gemini + fallback</strong></td><td>Gemini Flash free tier is default; deterministic template fallback keeps the platform functional without a key.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip"><b>Designed &amp; Developed by Team BlockBusters</b> — LBG Reboot 2026.</div>
+      </section>
+
+      <!-- ===== REQUIREMENT COVERAGE ===== -->
+      <section class="section" id="coverage" data-title="Requirement Coverage">
+        <div class="eyebrow">◆ Getting Started</div>
+        <h1>Requirement Coverage — PS&nbsp;#23</h1>
+        <p class="lead">Every ask in the official problem statement, mapped one-to-one to a
+        <strong>delivered feature</strong>, the <strong>code that implements it</strong>, and
+        <strong>where to see it</strong> in the running demo.</p>
+
+        <div class="callout tip"><b>How to read this.</b> The brief has three parts — a <em>hackathon build</em>
+        list, a <em>scenario</em>, and a <em>demo flow</em>. Each row below is traceable to a source file so the
+        claim can be verified independently, not just taken on our word.</div>
+
+        <h2>1 · The hackathon build — required deliverables</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Problem statement asks for…</th><th>We deliver</th><th>Implementation</th><th>See it in</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Deterministic decoding</strong> of pre-decoded / raw transaction JSON (raw hex, encoded params, method IDs → readable)</td>
+                <td>ABI-based decoder mapping 4-byte selectors → typed function calls</td>
+                <td><code>backend/app/core/decoder.py</code> — <code>decode_calldata()</code>, <code>ABI_BY_SELECTOR</code> (<code>0xa9059cbb → transfer</code>)</td>
+                <td><span class="pill">Blockchain</span> tab</td>
+              </tr>
+              <tr>
+                <td><strong>Audience-parameterised LLM prompt</strong> — a different narrative from the <em>same</em> data for compliance officer / RM / auditor / FCA examiner</td>
+                <td>Four audience profiles, each with its own persona, tone, visibility &amp; sections</td>
+                <td><code>backend/app/core/narrator.py</code>, <code>audience_profiles.py</code>; prompt templates in <code>backend/app/prompts/</code></td>
+                <td><span class="pill">Audience selector</span></td>
+              </tr>
+              <tr>
+                <td><strong>Anomaly detection layer</strong> flagging <em>off-hours activity, full-balance withdrawals, cycling patterns</em> — <u>before</u> the LLM narrates</td>
+                <td>Deterministic rule engine (R-01 off-hours, R-02 full-balance, R-03 cycling + 5 more), evaluated pre-narration</td>
+                <td><code>backend/app/rules/</code> (<code>r01_off_hours.py</code>, <code>r02_full_balance.py</code>, <code>r03_cycling.py</code>); orchestrated in <code>pipeline.py</code></td>
+                <td><span class="pill">Risk Analysis</span> · <span class="pill">Evidence</span></td>
+              </tr>
+              <tr>
+                <td><strong>Client address registry</strong> mapping wallet addresses → client names &amp; expected behaviour patterns</td>
+                <td>Registry indexed by wallet; address-first enrichment resolves counterparties too</td>
+                <td><code>sample_data/client_registry.json</code>; <code>enricher.py</code> — <code>clients_by_wallet()</code></td>
+                <td><span class="pill">Overview</span> header</td>
+              </tr>
+              <tr>
+                <td><strong>Transaction intelligence dashboard</strong> showing each transaction, its narrative &amp; details</td>
+                <td>7-tab investigation workbench with role-aware narrative panel</td>
+                <td><code>frontend/app/page.js</code> — tabs: Overview · Risk Analysis · Transactions · Blockchain · Evidence · Timeline · Reports</td>
+                <td>The whole app</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2 · The scenario — FCA query over 30 days, self-service, in minutes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Scenario requirement</th><th>We deliver</th><th>Implementation</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Query the <strong>Digital Passbook</strong> contract</td>
+                <td>The decoder ABI <em>is</em> the Digital Passbook / GBPT token contract (deposit / withdraw / transfer)</td>
+                <td><code>decoder.py</code> — "Digital Passbook / GBPT token contract" ABI</td>
+              </tr>
+              <tr>
+                <td><strong>Self-service</strong> for the compliance officer (no developer)</td>
+                <td>Paste a hash → full decoded, enriched, scored, narrated investigation — zero code</td>
+                <td><code>POST /api/investigations/{tx_hash}</code> → <code>pipeline.py</code></td>
+              </tr>
+              <tr>
+                <td>Narratives <strong>calibrated to the reader's role</strong></td>
+                <td>Audience query param re-generates the narrative &amp; filters visibility per profile</td>
+                <td><code>?audience=compliance_officer|relationship_manager|internal_auditor|fca_examiner</code></td>
+              </tr>
+              <tr>
+                <td>Export a <strong>formatted 30-day pack for regulatory submission</strong></td>
+                <td>30-day aggregated PDF audit report with deterministic report reference</td>
+                <td><code>reports.py</code> — <code>build_report_pdf()</code>; <code>GET /api/reports/{client_id}/pdf</code></td>
+              </tr>
+              <tr>
+                <td>Turn <strong>days of developer work → minutes</strong></td>
+                <td>End-to-end pipeline runs in seconds per hash; report exports on demand</td>
+                <td><code>pipeline.py</code> + Redis narrative cache</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3 · The demo flow — step by step</h2>
+        <p>The exact demo described in the brief, and where each step is handled:</p>
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart LR
+    S1["1 · Paste raw
+    transaction hash"] --> S2["2 · Pipeline decodes,
+    enriches &amp; narrates
+    (seconds)"]
+    S2 --> S3["3 · Switch audience
+    selector → narrative
+    changes"]
+    S3 --> S4["4 · Load anomalous
+    withdrawal → system
+    flags the pattern"]
+    S4 --> S5["5 · Generate 30-day
+    formatted audit report"]
+    classDef step fill:#1b2a52,stroke:#6d8bff,color:#e6ecff;
+    class S1,S2,S3,S4,S5 step;
+          </pre>
+          <div class="caption">Each step maps to a real endpoint: search → <code>/api/investigations/{hash}</code> → audience param → anomalous hash (<code>0xseed002</code>) → <code>/api/reports/{client}/pdf</code>.</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Demo step</th><th>Try it with</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Paste a raw transaction hash</td><td><code>0xseed001</code> (routine deposit)</td></tr>
+              <tr><td>2</td><td>Pipeline decodes, enriches &amp; narrates in a few seconds</td><td>Click <strong>Investigate</strong></td></tr>
+              <tr><td>3</td><td>Switch the audience selector — watch the narrative change</td><td>Compliance Officer → FCA Examiner</td></tr>
+              <tr><td>4</td><td>Load an anomalous withdrawal — the system flags a pattern before the AI speaks</td><td><code>0xseed002</code> (off-hours, full-balance) · <code>0xseed003</code> (cycling)</td></tr>
+              <tr><td>5</td><td>Generate a 30-day formatted audit report for regulatory submission</td><td><strong>Reports</strong> tab → Export (FCA examiner)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info"><b>Bottom line.</b> Every mandatory deliverable, the full scenario, and the
+        complete demo flow are implemented and verifiable in source. Beyond the brief we also add
+        four independent risk models, a reconciliation engine, a false-positive control strategy, on-chain
+        verification via Hyperledger Fabric, and a Postgres audit warehouse — but the <em>minimum</em> the
+        brief asks for is fully covered above.</div>
+      </section>
+
+      <!-- ===== HLD ===== -->
+      <section class="section" id="hld" data-title="High-Level Design">
+        <div class="eyebrow">◆ Architecture</div>
+        <h1>High-Level Design (HLD)</h1>
+        <p class="lead">Every request travels from the browser to the ledger through one API layer,
+        and evidence is saved at each step.</p>
+
+        <h2>System architecture</h2>
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart TB
+    subgraph Client
+      U[Browser] --> FE[Next.js Dashboard]
+    end
+    subgraph Backend[Backend Services]
+      API[FastAPI API Layer] --> APP[Application Service]
+      APP --> IP[Intelligence Pipeline]
+      IP --> FA[Fabric Adapter]
+      IP --> DEC[Decoder]
+      IP --> ENR[Enricher]
+      IP --> RE[Rule Engine + Contextual Rules]
+      IP --> HB[History Builder Engine]
+      IP --> REC[Recommendation Engine]
+      APP --> FIL[Audience Profile Filter]
+      APP --> NAR[Audience Narrative Service]
+    end
+    subgraph Infra[Ledger · Stores · AI]
+      GW[Fabric REST Gateway] --> DLT[("Hyperledger Fabric ledger")]
+      PG[("PostgreSQL warehouse")]
+      RED[(Redis cache)]
+      GEM[Gemini Flash — latest]
+    end
+    FE --> API
+    FA --> GW
+    IP --> PG
+    APP --> PG
+    NAR --> RED
+    NAR --> GEM
+    classDef store fill:#17203a,stroke:#243050,color:#a9b4d0;
+    class PG,RED,DLT store;
+          </pre>
+          <div class="caption">HLD — the API layer mediates every interaction; deterministic findings persist to the warehouse.</div>
+        </div>
+
+        <h2>Mandatory service chain</h2>
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart LR
+    B[Browser] --> D[Next.js Dashboard] --> A[FastAPI API]
+    A --> APP[Application Service]
+    APP --> IP[Intelligence Pipeline]
+    IP --> FA[Fabric Adapter]
+    FA --> GW[Fabric Gateway]
+    GW --> DLT[Fabric DLT]
+    IP --> DEC[Decode + Enrich + Rules + Risk + Recommendations]
+    APP --> NAR[Audience Narrative]
+    DEC --> W[(Warehouse)]
+    NAR --> C[(Redis Cache)]
+    APP --> RESP[Audience-filtered response]
+          </pre>
+        </div>
+
+        <h2>Architecture principles</h2>
+        <ul>
+          <li>Deterministic findings first, AI explanation second.</li>
+          <li>AI <strong>cannot</strong> modify risk score, severity, or triggered rules.</li>
+          <li>The API layer is mandatory for all user interactions.</li>
+          <li>Every dashboard insight maps to auditable evidence in storage.</li>
+        </ul>
+
+        <h2>Core runtime flow</h2>
+        <ol>
+          <li>User searches a transaction hash.</li>
+          <li>Backend resolves the lookup hash from warehouse/scenario mapping and fetches on-chain data via the Fabric adapter when needed.</li>
+          <li>Decoder normalises payload and events into canonical transaction shape.</li>
+          <li>Enricher adds client, oracle and ledger context.</li>
+          <li>Rule engine evaluates base rules and contextual rules (using the history window when applicable).</li>
+          <li>Risk scoring produces transaction, behaviour, customer, and overall investigation risk.</li>
+          <li>Recommendation engine generates deterministic, audience-safe actions.</li>
+          <li>Audience profile filtering trims payload fields per role.</li>
+          <li>Narrative service generates and caches audience-aware narrative (Gemini or template fallback).</li>
+          <li>Dashboard renders filtered investigation context, risk breakdown, evidence and narrative.</li>
+        </ol>
+
+        <h2>Lookup resolution — a two-tier read</h2>
+        <p>When an auditor searches a hash, the backend checks the
+        <strong>precomputed results first, then scores on demand</strong> if needed. Most lookups are
+        already scored and come back instantly. Anything scored later the same day is handled by the
+        on-demand path, so the end-of-day batch is never a bottleneck.</p>
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart TD
+    Q[Auditor / CO searches a hash] --> C{In curated warehouse — already scored?}
+    C -->|Yes| FAST[Return precomputed score + profile — fast serving path]
+    C -->|No: intraday, pre-batch| R{Present on the ledger — raw on-chain?}
+    R -->|Yes| V[Verify live vs Fabric gateway — if role permitted]
+    V --> RE[Run rule engine on-demand for this tx — speed path]
+    RE --> H[Pull history + prior scores from curated / customer_risk]
+    H --> P[Build customer + risk profile live]
+    R -->|No| NF[Not found / not on ledger — 404]
+          </pre>
+          <div class="caption">Curated hit = cached fast path. Curated miss = intraday transaction served on-demand from the ledger, closing the same-day gap.</div>
+        </div>
+        <div class="callout info"><b>Demo vs enterprise.</b> The demo re-scores on every lookup
+        (always the speed path). The enterprise model precomputes in batch and only falls back to
+        on-demand for un-batched (intraday) transactions. See
+        <a data-nav="enterprise">Demo → Enterprise</a>.</div>
+      </section>
+
+      <!-- ===== LLD ===== -->
+      <section class="section" id="lld" data-title="Low-Level Design">
+        <div class="eyebrow">◆ Architecture</div>
+        <h1>Low-Level Design (LLD)</h1>
+        <p class="lead">The backend modules, what each one does, and the rules that keep the AI layer
+        strictly after the deterministic core.</p>
+
+        <h2>Backend modules</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>Responsibility</th></tr></thead>
+            <tbody>
+              <tr><td><code>api</code></td><td>HTTP endpoints for transactions, narratives, reports, health.</td></tr>
+              <tr><td><code>services.application</code></td><td>Top-level orchestrator for transactions, investigations, narratives, reports and audience profiles.</td></tr>
+              <tr><td><code>services.intelligence</code></td><td>Investigation flow coordinator from lookup through scoring and persistence.</td></tr>
+              <tr><td><code>core.fabric_adapter</code></td><td>HTTP calls to the Fabric gateway, with offline sample-file fallback.</td></tr>
+              <tr><td><code>core.decoder</code></td><td>Decode / normalise into a canonical transaction model.</td></tr>
+              <tr><td><code>core.enricher</code></td><td>Client registry, oracle registry, and ledger-context enrichment.</td></tr>
+              <tr><td><code>core.rule_engine</code></td><td>Deterministic base/contextual rules, behaviour scoring, reconciliation and thresholds.</td></tr>
+              <tr><td><code>core.contextual_rule_pipeline</code></td><td>Runs contextual rules when history checks apply and builds timeline updates.</td></tr>
+              <tr><td><code>core.history_builder_engine</code></td><td>Builds merged history windows from warehouse records and same-day transactions.</td></tr>
+              <tr><td><code>core.narrator</code></td><td>Audience-aware narrative generation with strict guardrails.</td></tr>
+              <tr><td><code>core.audience_profiles</code></td><td>Canonical audience definitions, aliases, and investigation-field filtering policy.</td></tr>
+              <tr><td><code>core.recommendation_engine</code></td><td>Deterministic recommendations aligned to risk and audience.</td></tr>
+              <tr><td><code>core.warehouse_repo</code></td><td>Central read/write for customers, ledger, and history.</td></tr>
+              <tr><td><code>core.reports</code></td><td>30-day report generation and PDF export.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Component sequence</h2>
+        <div class="diagram">
+          <pre class="mermaid">
+sequenceDiagram
+    participant UI as Dashboard
+    participant API as FastAPI
+  participant APP as ApplicationService
+  participant IP as IntelligencePipeline
+    participant FA as Fabric Adapter
+  participant DC as Decoder
+  participant EN as Enricher
+    participant RE as Rule Engine
+  participant RS as Recommendation Engine
+  participant PF as Audience Filter
+  participant AI as Narrative Service
+    participant DB as Warehouse
+  UI->>API: POST /api/investigations/{tx_hash}?audience=...
+  API->>APP: investigation(...)
+  APP->>IP: build(tx_hash, history window)
+  IP->>FA: resolve + fetch on-chain
+  FA-->>IP: ledger record (or fallback)
+  IP->>DC: decode(...)
+  DC-->>IP: canonical transaction
+  IP->>EN: enrich(tx)
+  EN-->>IP: client + oracle + ledger context
+  IP->>RE: evaluate base/contextual rules + risk
+  RE-->>IP: rules + tx/behaviour/customer/overall risk
+  IP->>RS: generate_recommendations(...)
+  RS-->>IP: deterministic recommendations
+  IP->>DB: persist investigation + evidence
+  IP-->>APP: full investigation context
+  APP->>PF: filter_for_audience(investigation)
+  PF-->>APP: role-scoped investigation payload
+  APP->>AI: get_or_create_narrative(audience, context)
+  AI-->>APP: narrative (cached or generated)
+  APP-->>API: response payload
+  API-->>UI: filtered context + narrative + metadata
+          </pre>
+        </div>
+
+        <h2>Guardrails</h2>
+        <ul>
+          <li>Rule engine output is <strong>immutable</strong> downstream.</li>
+          <li>AI receives only structured context and rule evidence — never raw control of scoring.</li>
+          <li>Audience profiles control visible fields, wording and recommendation framing consistently across backend and frontend.</li>
+          <li>Narratives are validated to fixed sections before persistence.</li>
+        </ul>
+
+        <div class="callout info"><b>Caching.</b> Narratives are cached in Redis under
+        <code>narrative:{tx_hash}:{audience}</code> with a configurable TTL.</div>
+      </section>
+
+      <!-- ===== USER PERSONAS ===== -->
+      <section class="section" id="personas" data-title="User Personas">
+        <div class="eyebrow">◆ Concepts</div>
+        <h1>The Four Users — Who They Are &amp; What They Need</h1>
+        <p class="lead">PS-23 names four readers of a blockchain transaction investigation. Each one
+        sits at a different point in the bank's financial-crime control framework, cares about a
+        different question, and is legally or operationally entitled to a different level of detail.
+        The platform generates all four from a <strong>single investigation run</strong> — same facts,
+        different visibility and voice per audience (<code>backend/app/core/audience_profiles.py</code>).</p>
+
+        <div class="grid cols-2">
+          <div class="card feature">
+            <div class="pill">compliance_officer</div>
+            <h3>⚖️ Compliance Officer</h3>
+            <p><strong>Who they are:</strong> The bank's first/second-line AML &amp; financial crime
+            officer, responsible for ongoing transaction monitoring under the bank's risk-based approach.</p>
+            <p><strong>What they investigate:</strong> Whether <em>this specific transaction or customer</em>
+            is suspicious enough to require Enhanced Due Diligence (EDD) or escalation to the Financial
+            Crime team — the frontline decision-maker on every alert.</p>
+            <p><strong>What they expect in the investigation:</strong> Everything, in full internal detail —
+            triggered rules, the rule execution trace, raw evidence, the customer's real name, reconciliation
+            detail, and regulatory references (AML/CDD/EDD/KYC) — plus a direct recommended action
+            (Continue Monitoring · Enhanced Due Diligence · Escalate to Financial Crime Team · Request
+            Additional Customer Information).</p>
+          </div>
+          <div class="card feature">
+            <div class="pill">relationship_manager</div>
+            <h3>🤝 Relationship Manager</h3>
+            <p><strong>Who they are:</strong> The front-office banker who owns the day-to-day commercial
+            relationship with the customer — the human face of the bank to that client.</p>
+            <p><strong>What they investigate:</strong> Not suspicion — <em>relationship impact</em>. They
+            need to know whether an alert requires them to contact the customer for context, without
+            derailing the relationship or accidentally tipping the customer off that they're under review.</p>
+            <p><strong>What they expect in the investigation:</strong> A plain-English, jargon-free
+            summary of customer impact only. Rule codes, the rule inventory, internal model details, and
+            regulatory reasoning are <strong>deliberately hidden</strong> — confidentiality of the
+            compliance investigation is a hard guardrail — leaving only a suggested engagement action
+            (Await Compliance Review · Customer Contact Recommended · Customer Contact Not Required ·
+            Monitor Future Activity).</p>
+          </div>
+          <div class="card feature">
+            <div class="pill">internal_auditor</div>
+            <h3>🔍 Auditor</h3>
+            <p><strong>Who they are:</strong> The bank's independent audit function, separate from both the
+            front office and the compliance team being reviewed.</p>
+            <p><strong>What they investigate:</strong> Not the customer — the <em>process</em>. Did the
+            investigation follow internal governance? Is the decision reproducible and fully explainable
+            from the same inputs? They audit the control, not the case.</p>
+            <p><strong>What they expect in the investigation:</strong> Full evidence, the complete rule
+            execution trace, reconciliation detail and regulatory references — everything needed to verify
+            traceability — but the <strong>customer's name is withheld</strong>, since the audit concerns
+            the control framework, not the individual. Recommendations focus on governance (Verify
+            Escalation Governance · Validate Evidence Traceability · Review Decision Rationale · Confirm
+            Ongoing Monitoring Controls).</p>
+          </div>
+          <div class="card feature">
+            <div class="pill">fca_examiner</div>
+            <h3>🏛️ FCA Examiner</h3>
+            <p><strong>Who they are:</strong> An external regulator from the UK Financial Conduct Authority,
+            reviewing the bank's systems and controls (SYSC) during a supervisory examination — outside the
+            bank entirely.</p>
+            <p><strong>What they investigate:</strong> Whether the firm's transaction-monitoring systems
+            and controls, taken as a whole, meet FCA expectations for financial crime prevention — a
+            control-adequacy question, usually across a period rather than one case (hence the role-gated
+            30-day regulatory PDF export).</p>
+            <p><strong>What they expect in the investigation:</strong> Triggered rules, the rule execution
+            trace, evidence and regulatory references (Risk-Based Approach, CDD, EDD, Ongoing Monitoring,
+            Suspicious Activity Review) presented formally — but <strong>no customer personal information</strong>
+            and <strong>no proprietary internal model details</strong>, since an external regulator reviews
+            control adequacy, not the bank's internal IP or an individual's private data.</p>
+          </div>
+        </div>
+
+        <h2>Same facts, different visibility — at a glance</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Persona</th><th>Sits where</th><th>Core question</th><th>Customer name</th><th>Rules &amp; evidence</th><th>Internal model detail</th><th>Regulatory references</th></tr></thead>
+            <tbody>
+              <tr><td>Compliance Officer</td><td>Bank — 1st/2nd line</td><td>Is this suspicious enough to escalate?</td><td>✅ Shown</td><td>✅ Full</td><td>✅ Shown</td><td>✅ Shown</td></tr>
+              <tr><td>Relationship Manager</td><td>Bank — front office</td><td>Do I need to contact the customer?</td><td>✅ Shown</td><td>🚫 Hidden</td><td>🚫 Hidden</td><td>🚫 Hidden</td></tr>
+              <tr><td>Auditor</td><td>Bank — independent audit function</td><td>Was the process followed correctly?</td><td>🚫 Hidden</td><td>✅ Full</td><td>✅ Shown</td><td>✅ Shown</td></tr>
+              <tr><td>FCA Examiner</td><td>External regulator</td><td>Are the bank's controls adequate?</td><td>🚫 Hidden</td><td>✅ Full</td><td>🚫 Hidden</td><td>✅ Shown</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip"><b>Why this design choice matters.</b> The visibility differences aren't
+        cosmetic tone changes — they encode real data-minimisation and segregation-of-duties principles
+        (an RM should never see the rule inventory; an auditor and regulator should never see customer PII)
+        directly into the platform, enforced by <code>information_visibility</code> flags per profile rather
+        than left to the AI's judgement.</div>
+      </section>
+
+      <!-- ===== BLOCKCHAIN x BANK ===== -->
+      <section class="section" id="blockchainbank" data-title="Blockchain × Bank">
+        <div class="eyebrow">◆ Concepts</div>
+        <h1>How Blockchain Works With a Bank in Real Time</h1>
+        <p class="lead">A plain-English walkthrough for anyone new to the topic: what actually
+        happens between a blockchain and a bank's systems when money moves, and what a bank
+        can — and cannot — do about it.</p>
+
+        <h2>The mental model</h2>
+        <p>A blockchain (ledger) is a shared, append-only record of transactions. A bank does not
+        "own" a public chain — it <strong>observes</strong> it. A small service called a
+        <strong>block-event listener / indexer</strong> (a node subscribed to new blocks) watches
+        the ledger and copies confirmed transactions into the bank's own data platform, where our
+        intelligence layer scores them.</p>
+
+        <div class="diagram">
+          <pre class="mermaid">
+sequenceDiagram
+    participant Cust as Customer wallet
+    participant Chain as Blockchain ledger
+    participant Idx as Bank block-event listener / indexer
+    participant WH as Bank data platform (raw → curated)
+    participant Ops as Bank controls (detect / react)
+    Cust->>Chain: Submit transaction
+    Chain-->>Chain: Include in block
+    Note over Chain: Wait for finality<br/>Public = N confirmations (probabilistic)<br/>Permissioned (Fabric) = immediate BFT finality
+    Chain-->>Idx: Block event (on confirmation)
+    Idx->>WH: Write raw on-chain record (near-real-time)
+    WH->>Ops: Rules + risk score the transaction
+    Ops-->>Cust: React — flag, review, freeze account, gate fiat off-ramp
+          </pre>
+          <div class="caption">The bank reacts <em>after</em> confirmation. It observes; it does not sit inside the chain's commit path on a public network.</div>
+        </div>
+
+        <h2>Two speeds of data</h2>
+        <div class="grid cols-2">
+          <div class="card feature"><div class="ic">🐢</div><h3>Customer master (slow-changing)</h3><p>KYC status, risk tier, daily limits, relationship manager. Changes rarely; propagated from core banking via <strong>change-data-capture (CDC)</strong> near-real-time.</p></div>
+          <div class="card feature"><div class="ic">⚡</div><h3>Balances &amp; positions (fast)</h3><p>Move constantly; updated in real time from core banking (the system of record). Most of the "churn" in the registry is balances, not master data.</p></div>
+        </div>
+
+        <h2>Finality — why "near-real-time", not "instant"</h2>
+        <p>A transaction isn't safe to act on the instant it appears; the bank waits for
+        <strong>finality</strong>:</p>
+        <ul>
+          <li><strong>Public chain</strong> → wait <code>N</code> confirmations. Finality is
+          <em>probabilistic</em> (seconds to minutes).</li>
+          <li><strong>Permissioned ledger (Hyperledger Fabric, as in this project)</strong> →
+          <em>immediate BFT finality</em> the moment the block commits.</li>
+        </ul>
+
+        <h2>The critical distinction: detect &amp; react vs authorize</h2>
+        <div class="callout warn"><b>A bank cannot "authorize" a committed on-chain transaction on a
+        public chain.</b> The chain never asks permission. Pre-transaction control only exists where
+        the bank owns the rail:</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rail</th><th>Can the bank gate it <em>before</em> settlement?</th><th>What the bank does</th></tr></thead>
+            <tbody>
+              <tr><td>Card / payment rail</td><td>✅ Yes</td><td>Authorizes before money moves.</td></tr>
+              <tr><td>Public blockchain</td><td>❌ No</td><td>Real-time <strong>detection + reaction</strong> — flag, review, freeze the account, block the fiat off-ramp.</td></tr>
+              <tr><td>Custody withdrawal / fiat off-ramp</td><td>✅ Yes</td><td>Withholds withdrawal approval / off-ramp gating.</td></tr>
+              <tr><td>Permissioned ledger (Fabric)</td><td>✅ Yes</td><td>Gates by withholding <strong>endorsement</strong> before commit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>This project is a <strong>detection &amp; explainability</strong> overlay: on a public
+        chain it detects and explains after finality; on a permissioned ledger it can also inform
+        endorsement decisions before commit.</p>
+      </section>
+
+      <!-- ===== WHERE WE FIT ===== -->
+      <section class="section" id="bankingfit" data-title="Where We Fit">
+        <div class="eyebrow">◆ Concepts</div>
+        <h1>Where Our Solution Sits on the Banking Stack</h1>
+        <p class="lead">We sit <strong>on top of</strong> existing banking systems and mostly read from
+        them — we are not part of the payment approval path. Core banking stays the system of record;
+        we add detection, scoring and plain-English explanations.</p>
+
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart TB
+    subgraph SoR[System of record]
+      CB[Core banking — accounts, balances, KYC]
+      DLT[("Blockchain / DLT rail")]
+    end
+    CB -->|CDC + real-time balances| PLAT
+    DLT -->|block-event listener / indexer| PLAT
+    subgraph PLAT[Bank data platform]
+      RAW[raw] --> STG[stage] --> CUR[curated]
+    end
+    subgraph OURS[Our solution — intelligence overlay]
+      RE[Deterministic rule engine + risk scoring]
+      REC[Reconciliation]
+      AI[Audience-aware AI narrative]
+    end
+    CUR --> RE --> REC --> AI
+    AI --> UI[Investigation dashboard + reports]
+    OURS -. read-only / non-invasive .-> SoR
+    classDef ours fill:#152a1f,stroke:#2c6b46,color:#bfe8cf;
+    class RE,REC,AI ours;
+    classDef store fill:#17203a,stroke:#243050,color:#a9b4d0;
+    class DLT,RAW,STG,CUR store;
+          </pre>
+          <div class="caption">Core banking + the DLT rail feed a data platform; our overlay reads curated data and produces scored, explainable investigations.</div>
+        </div>
+
+        <h2>Design consequences</h2>
+        <ul>
+          <li><strong>Non-invasive</strong>: we consume data feeds; we don't modify core banking or
+          the ledger.</li>
+          <li><strong>Not in the money path</strong>: on public rails we detect and react, we don't
+          authorize (see <a data-nav="blockchainbank">Blockchain × Bank</a>).</li>
+          <li><strong>Deterministic first, AI second</strong>: scores are computed by rules; the AI
+          only narrates facts it cannot change.</li>
+          <li><strong>Role-gated</strong>: ledger access and visible fields are scoped per audience,
+          matching real bank permissioning.</li>
+        </ul>
+      </section>
+
+      <!-- ===== DEMO -> ENTERPRISE ===== -->
+      <section class="section" id="enterprise" data-title="Demo → Enterprise">
+        <div class="eyebrow">◆ Concepts</div>
+        <h1>From Demo to Enterprise Scale</h1>
+        <p class="lead">The demo scores every lookup on demand. In production it would split into two
+        parts: <strong>precompute scores in batch</strong> for speed, and <strong>score on read</strong>
+        for anything the batch hasn't reached yet.</p>
+
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart TB
+    subgraph Sources[Sources]
+      DLT[("Blockchain ledger")]
+      CB[Core banking]
+    end
+    DLT -->|indexer, on finality| RAW[Raw on-chain — near-real-time]
+    CB -->|CDC master + real-time balances| RAW
+    subgraph Batch[Batch / serving layer]
+      RAW --> RECON[Intraday + EOD reconciliation] --> CUR[Curated: scores + evidence]
+      CUR --> AIML[transaction_intelligence AI/ML narrative]
+    end
+    subgraph Speed[Speed layer — intraday fallback]
+      RAW --> OND[On-demand rule engine for un-batched tx]
+    end
+    Q[Auditor searches hash] --> SERVE{In curated?}
+    SERVE -->|Yes| CUR
+    SERVE -->|No — intraday| OND
+    classDef store fill:#17203a,stroke:#243050,color:#a9b4d0;
+    class DLT,RAW,CUR store;
+          </pre>
+          <div class="caption">Curated hits serve instantly; intraday misses fall through to the on-demand speed path — so the batch is never a bottleneck.</div>
+        </div>
+
+        <h2>What changes from demo to enterprise</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Aspect</th><th>Demo (today)</th><th>Enterprise (production)</th></tr></thead>
+            <tbody>
+              <tr><td>Scoring</td><td>Re-scores on every lookup (always speed path)</td><td>Precompute in batch; on-demand only for un-batched intraday tx</td></tr>
+              <tr><td>On-chain ingest</td><td>Seed script writes sample transactions</td><td>Block-event listener / indexer streams confirmed transactions</td></tr>
+              <tr><td>Customer data</td><td>Static <code>client_registry.json</code></td><td>CDC from core banking (master) + real-time balances</td></tr>
+              <tr><td>Reconciliation</td><td>Single ingestion pass</td><td>Intraday + overnight behavioural AML (a spectrum, not strictly EOD)</td></tr>
+              <tr><td>Ledger access</td><td>Open to the demo</td><td>Role / permission-gated per auditor</td></tr>
+              <tr><td>Finality handling</td><td>Assumed committed</td><td>Wait for confirmations (public) / BFT commit (permissioned)</td></tr>
+              <tr><td>Scale</td><td>Single container each</td><td>Streaming ingest, warehouse (BigQuery/Snowflake-class), horizontal API</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip"><b>In one line.</b> <em>Precompute for speed, score on read for
+        freshness.</em> The curated cache answers most lookups instantly, and the on-demand path covers
+        anything the batch hasn't reached yet — so the end-of-day batch is never a bottleneck.</div>
+      </section>
+
+      <!-- ===== JUDGE Q&A: SCALE, COST & EDGE ===== -->
+      <section class="section" id="judgeqa" data-title="Scale, Cost &amp; Edge">
+        <div class="eyebrow">◆ Concepts</div>
+        <h1>Scale, Cost &amp; Differentiation</h1>
+        <p class="lead">The four questions that come up after the demo works: <strong>Does it scale?
+        Why is it better than the alternatives? What does it cost? And what actually changes between
+        this demo and a real bank deployment?</strong> Straight answers, grounded in the code.</p>
+
+        <div class="grid cols-4">
+          <div class="card stat"><div class="n">&lt; 100ms</div><div class="l">Cached lookup (curated hit)</div></div>
+          <div class="card stat"><div class="n">$0</div><div class="l">Cost when AI is off (deterministic fallback)</div></div>
+          <div class="card stat"><div class="n">3</div><div class="l">Graceful fallback layers (DB · chain · AI)</div></div>
+          <div class="card stat"><div class="n">8</div><div class="l">Deterministic, auditable rules — no black box</div></div>
+        </div>
+
+        <!-- 1. ENTERPRISE SCALING -->
+        <h2>1 · Enterprise-level scaling</h2>
+        <p>The demo runs one container per service on a small seed set. Each layer is built to scale
+        <strong>independently and horizontally</strong> — nothing in the design assumes a single node.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Layer</th><th>Scaling lever</th><th>Already in the code today</th></tr></thead>
+            <tbody>
+              <tr><td>API (FastAPI)</td><td>Stateless <code>async</code> endpoints → horizontal replicas behind a load balancer</td><td><code>async def</code> investigation + narrative endpoints, 60s timeout, no server-side session state</td></tr>
+              <tr><td>Ingest</td><td>Block-event indexer streaming confirmed tx → Kafka/PubSub topic</td><td>Seed path is swappable behind <code>fabric_adapter.fetch_onchain_strict()</code>; ingest is a pluggable source</td></tr>
+              <tr><td>Compute (rules + risk)</td><td>Precompute in batch (serving layer); on-demand only for un-batched intraday tx</td><td>Deterministic rule engine is pure functions — trivially parallelisable per transaction</td></tr>
+              <tr><td>Warehouse</td><td>Postgres → BigQuery / Snowflake-class columnar store</td><td>Medallion layers (<code>raw / stage / curated / audit</code>) already separate hot serving from history</td></tr>
+              <tr><td>Cache</td><td>In-memory → Redis (shared across replicas)</td><td>Redis is already provisioned in <code>docker-compose.yml</code>; cache is keyed <code>{tx_hash}:{audience}</code> and swap-ready</td></tr>
+              <tr><td>Ledger</td><td>Microfab → multi-org Fabric, multi-peer, TLS, HSM-backed signing</td><td>App speaks only HTTP to the gateway — the ledger topology can grow without touching backend code</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout info"><b>The key design choice.</b> Rules are <em>pure, side-effect-free
+        functions</em> and the API holds <em>no session state</em>. That is what makes horizontal scale
+        cheap — you add replicas and workers, you don't re-architect.</div>
+
+        <!-- 2. DIFFERENTIATION -->
+        <h2>2 · Why this stands out from other solutions</h2>
+        <div class="grid cols-2">
+          <div class="card feature"><div class="ic">🔍</div><h3>Deterministic first, AI second</h3><p>Every finding traces to a numbered rule and its evidence — not a black-box score. An auditor can defend it in front of a regulator. Most AML tooling can't explain <em>why</em>.</p></div>
+          <div class="card feature"><div class="ic">⛓️</div><h3>Real cryptographic proof</h3><p>We don't just read a JSON row — <code>fetch_onchain_strict()</code> verifies the transaction against the Fabric ledger. Etherscan shows you <em>what</em>; we tell you <em>why</em>, with proof.</p></div>
+          <div class="card feature"><div class="ic">🎭</div><h3>One investigation, four audiences</h3><p>Compliance officer, relationship manager, auditor and FCA examiner each get a narrative in <em>their</em> language — from a single run, not four tools.</p></div>
+          <div class="card feature"><div class="ic">🛟</div><h3>Never a blank screen</h3><p>Three graceful fallback layers: Postgres → local JSONL, Fabric → seed, Gemini → deterministic template. The demo cannot "fail to load" mid-presentation.</p></div>
+          <div class="card feature"><div class="ic">🎯</div><h3>False-positive control built in</h3><p>Contextual rules, confidence scoring and evidence trails cut the alert fatigue that sinks most rule engines — a dedicated concern, not an afterthought.</p></div>
+          <div class="card feature"><div class="ic">🔒</div><h3>Audit-grade by construction</h3><p>Encrypted PII at rest, an immutable <code>audit.pipeline_events</code> trail, and a role-gated 30-day regulatory PDF — compliance is baked in, not bolted on.</p></div>
+        </div>
+
+        <!-- 3. COST & OPTIMISATION -->
+        <h2>3 · Costing &amp; optimisation</h2>
+        <p>The only cost that varies with usage is the LLM. Everything else is standard, predictable
+        infrastructure. AI cost is kept low and can be turned <strong>off completely</strong> at runtime.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Cost driver</th><th>Order of magnitude</th><th>How we optimise it</th></tr></thead>
+            <tbody>
+              <tr><td>Gemini Flash (narrative)</td><td>~$0.075 / 1M input · ~$0.30 / 1M output tokens; ≈ 2k output tokens per narrative</td><td>Cache by <code>{tx_hash}:{audience}</code> (TTL 1h) so repeat lookups cost nothing; low temperature (0.2) keeps output tight</td></tr>
+              <tr><td>LLM under load</td><td>Scales with unique investigations, not total lookups</td><td>Runtime <code>/api/ai/toggle</code> kill-switch; deterministic template fallback = <strong>$0</strong> and still fully useful</td></tr>
+              <tr><td>Warehouse (Postgres)</td><td>Fixed provisioned instance</td><td>Medallion split keeps the hot <code>curated</code> serving set small; history sits in cheaper storage</td></tr>
+              <tr><td>Ledger infra</td><td>Endorsement peers + CA (fixed cluster)</td><td>Read-mostly access pattern; verification results cached per session (<code>_verified_hashes</code>)</td></tr>
+              <tr><td>Write path</td><td>Per-transaction persistence</td><td>Async write queue flushes every 5s instead of blocking the hot request path</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip"><b>Cost in short.</b> AI spend depends on the number of <em>unique
+        investigations</em>, not total traffic — narratives are cached, so repeat lookups are free. Turn
+        the LLM off and the platform still works end-to-end at <strong>no extra cost</strong>.</div>
+
+        <!-- 4. DEMO vs REAL -->
+        <h2>4 · Our demo vs a real deployment — what changes</h2>
+        <p>We're clear about what is and isn't production-ready. The <strong>architecture, data model,
+        rule logic and AI pipeline are already production-shaped</strong>; what changes for a real
+        deployment is the <em>edges</em> — data ingest, identity, and the ledger setup.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Aspect</th><th>Demo today</th><th>Real deployment</th><th>Effort</th></tr></thead>
+            <tbody>
+              <tr><td>Data volume</td><td>2 clients · 28 seeded tx</td><td>Millions of tx, streamed continuously</td><td><span class="pill">Config + infra</span></td></tr>
+              <tr><td>Ingest</td><td><code>seed_fabric.py</code> writes samples</td><td>Block-event indexer streams confirmed tx</td><td><span class="pill">New adapter</span></td></tr>
+              <tr><td>Auth &amp; RBAC</td><td>Open endpoints; soft role check on PDF</td><td>OAuth2 / mTLS + enforced role-based access</td><td><span class="pill">Middleware</span></td></tr>
+              <tr><td>Ledger</td><td>Single-container Microfab, TLS off</td><td>Multi-org Fabric, multi-peer, TLS, HSM signing</td><td><span class="pill">Ops</span></td></tr>
+              <tr><td>Cache</td><td>In-memory dict</td><td>Redis (already provisioned) shared across replicas</td><td><span class="pill">Wire-up</span></td></tr>
+              <tr><td>Secrets</td><td>Local passphrase in config</td><td>Vault / cloud secret manager, key rotation</td><td><span class="pill">Config</span></td></tr>
+              <tr><td>Throughput</td><td>Synchronous pipeline, few workers</td><td>Batch workers + queue for un-batched intraday tx</td><td><span class="pill">Workers</span></td></tr>
+              <tr><td>Rules · Risk · AI</td><td colspan="2"><strong>No change — the core intelligence layer ships as-is.</strong></td><td><span class="sev NONE">NONE</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b>Honest scope.</b> What you're seeing is a working proof-of-concept,
+        not a hardened production system. The value we're proving — <em>deterministic rules → risk →
+        role-aware AI narrative, all traceable to on-chain evidence</em> — is fully real today. The
+        remaining work is enterprise plumbing (ingest, identity, ledger topology), not a re-think of
+        the solution.</div>
+      </section>
+
+      <!-- ===== SERVICES ===== -->
+      <section class="section" id="services" data-title="Services">
+        <div class="eyebrow">◆ Architecture</div>
+        <h1>Services</h1>
+        <p class="lead">Six containers started by a single <code>docker-compose.yml</code>. You never
+        install anything by hand.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Service</th><th>What it is</th><th>Port</th></tr></thead>
+            <tbody>
+              <tr><td><strong>fabric-network</strong></td><td>Single-container Hyperledger Fabric ledger (Microfab)</td><td><code>8080</code></td></tr>
+              <tr><td><strong>fabric-gateway</strong></td><td>Node REST bridge that hides the Fabric SDK</td><td><code>3001</code></td></tr>
+              <tr><td><strong>postgres</strong></td><td>Analytics warehouse (raw / stage / curated / audit)</td><td><code>5432</code></td></tr>
+              <tr><td><strong>redis</strong></td><td>Narrative cache</td><td><code>6379</code></td></tr>
+              <tr><td><strong>backend</strong></td><td>FastAPI — rules, risk, pipeline, API</td><td><code>8000</code></td></tr>
+              <tr><td><strong>frontend</strong></td><td>Next.js dashboard</td><td><code>3000</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>The Fabric layer, demystified</h2>
+        <p>All blockchain complexity is contained in two places so the rest of the app just speaks HTTP:</p>
+        <div class="grid cols-2">
+          <div class="card feature"><div class="ic">📜</div><h3>Chaincode (smart contract)</h3><p><code>infrastructure/fabric/chaincode</code> — JS contract with <code>CreateWallet</code>, <code>ReadWallet</code>, <code>CreateTransaction</code>, <code>ReadTransaction</code>, <code>GetAllTransactions</code>.</p></div>
+          <div class="card feature"><div class="ic">🌉</div><h3>REST gateway</h3><p><code>infrastructure/fabric/gateway</code> — turns the Fabric Gateway SDK into simple endpoints: <code>/wallets</code>, <code>/transactions</code>, <code>/health</code>.</p></div>
+        </div>
+      </section>
+
+      <!-- ===== RULES ===== -->
+      <section class="section" id="rules" data-title="Rules Engine">
+        <div class="eyebrow">◆ Core Logic</div>
+        <h1>Rules Engine</h1>
+        <p class="lead">Eight deterministic rules split into <strong>base rules</strong> (evaluated on the current
+        transaction) and <strong>contextual rules</strong> (evaluated over the customer's history window).</p>
+
+        <h2>The rulebook</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Rule</th><th>Score</th><th>Severity</th><th>Source</th><th>Detection logic</th></tr></thead>
+            <tbody>
+              <tr><td><code>R-01</code></td><td>Off-Hours Activity</td><td>30</td><td><span class="sev HIGH">HIGH</span></td><td>current tx</td><td><code>hour</code> outside client's expected window</td></tr>
+              <tr><td><code>R-02</code></td><td>Full-Balance Withdrawal</td><td>40</td><td><span class="sev CRITICAL">CRITICAL</span></td><td>current tx</td><td><code>amount ≥ 0.98 × balance</code></td></tr>
+              <tr><td><code>R-03</code></td><td>Multi-Tx Cycling</td><td>30</td><td><span class="sev HIGH">HIGH</span></td><td>history</td><td><code>pattern = cycling</code> AND (<code>cycling_count_window ≥ 1</code> OR <code>tx_count_window ≥ 3</code> legacy fallback)</td></tr>
+              <tr><td><code>R-04</code></td><td>Reconciliation Break</td><td>45</td><td><span class="sev CRITICAL">CRITICAL</span></td><td>history</td><td><code>pattern = recon_break</code> AND prior reconciliation breaks ≥ 1</td></tr>
+              <tr><td><code>R-05</code></td><td>Unrecognised Oracle</td><td>35</td><td><span class="sev HIGH">HIGH</span></td><td>current tx</td><td><code>oracle_status = unknown</code></td></tr>
+              <tr><td><code>R-06</code></td><td>Near-Threshold Deposit</td><td>10</td><td><span class="sev LOW">LOW</span></td><td>current tx</td><td><code>amount > 0.95 × daily_limit</code></td></tr>
+              <tr><td><code>R-07</code></td><td>Duplicate PO Reference</td><td>20</td><td><span class="sev MEDIUM">MEDIUM</span></td><td>history</td><td>current duplicate PO flag AND prior duplicates ≥ 1</td></tr>
+              <tr><td><code>R-08</code></td><td>Mint Failure</td><td>40</td><td><span class="sev CRITICAL">CRITICAL</span></td><td>current tx</td><td><code>mint_status = failed</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Every rule carries evidence</h2>
+        <p>Rules don't just fire — they attach the exact values that triggered them, so any finding is defensible in an audit.</p>
+        <div class="code">
+          <div class="code-head"><span class="lang">python · rule_engine.py</span><button class="copy-btn">Copy</button></div>
+          <pre><code>if balance > 0 and amount >= 0.98 * balance:
+    _append_rule(
+        rules, "R-02", "Full-Balance Withdrawal", 40, "CRITICAL", "current_tx",
+        {"amount": amount, "balance": balance, "threshold": round(0.98 * balance, 2)},
+    )</code></pre>
+        </div>
+
+        <div class="callout warn"><b>False-positive control.</b> If enrichment contains an approved,
+        documented business justification, severity can be reduced — but the rule evidence is
+        <b>never deleted</b>.</div>
+
+        <h2>Why these point values? (severity calibration)</h2>
+        <p>Points are calibrated to severity tiers, not chosen arbitrarily: <strong>CRITICAL</strong> rules
+        (R-02, R-04, R-08 — 40–45 pts) sit high enough that <em>one</em> firing alone already reaches
+        <strong>High Review</strong>; <strong>HIGH</strong> rules (R-01, R-03, R-05 — 30–35 pts) need a second
+        corroborating signal to cross that line; <strong>MEDIUM</strong> (R-07 — 20 pts) and <strong>LOW</strong>
+        (R-06 — 10 pts) rules are designed to never escalate a case on their own. This ensures a single
+        weak/ambiguous signal can never trigger an investigation — only genuine severity or corroborated
+        patterns do.</p>
+      </section>
+
+      <!-- ===== RISK ===== -->
+      <section class="section" id="risk" data-title="Risk Scoring">
+        <div class="eyebrow">◆ Core Logic</div>
+        <h1>Risk Scoring</h1>
+        <p class="lead">Four independent models: <strong>transaction risk</strong>, <strong>behaviour risk</strong>,
+        <strong>customer risk</strong>, and <strong>overall investigation risk</strong>. They answer different
+        risk questions and are combined transparently.</p>
+
+        <h2>Risk thresholds</h2>
+        <div class="grid cols-4">
+          <div class="card"><span class="sev NONE">0–19</span><h3 style="margin:10px 0 2px">Record Only</h3><p style="margin:0;font-size:13px">Log it, no action.</p></div>
+          <div class="card"><span class="sev LOW">20–39</span><h3 style="margin:10px 0 2px">Monitor</h3><p style="margin:0;font-size:13px">Keep an eye on it.</p></div>
+          <div class="card"><span class="sev HIGH">40–69</span><h3 style="margin:10px 0 2px">High Review</h3><p style="margin:0;font-size:13px">Analyst should review.</p></div>
+          <div class="card"><span class="sev CRITICAL">70–100</span><h3 style="margin:10px 0 2px">Immediate</h3><p style="margin:0;font-size:13px">Investigate now.</p></div>
+        </div>
+
+        <h2>1 · Transaction risk (additive)</h2>
+        <p>A single transaction can only trigger a bounded set of rules, so we sum the triggered
+        scores and cap at 100. Simple and transparent.</p>
+        <div class="code">
+          <div class="code-head"><span class="lang">python</span><button class="copy-btn">Copy</button></div>
+          <pre><code>raw_score = sum(rule["score"] for rule in rules)
+score     = min(raw_score, 100)   # transparent, bounded</code></pre>
+        </div>
+
+        <h2>2 · Behaviour risk (contextual, additive)</h2>
+        <p>Behaviour risk is calculated from contextual history rules (for example cycling,
+        reconciliation breaks, and repeated duplicate PO patterns) over the selected history window.</p>
+
+        <h2>3 · Customer risk (normalised weighted average)</h2>
+        <p>Aggregating over <em>many</em> transactions with a naive “sum then cap” saturates to 100 for
+        any active customer and stops discriminating. Instead, each signal is normalised to
+        <code>[0,1]</code> and combined as a weighted average whose weights sum to <code>1.0</code> — so the result is
+        mathematically bounded to <code>[0,100]</code> regardless of transaction volume.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Signal</th><th>Weight</th><th>Normalisation</th><th>Rationale</th></tr></thead>
+            <tbody>
+              <tr><td>Alert rate</td><td>0.30</td><td><code>prior_alerts / tx_count</code></td><td>A <em>rate</em>, so volume doesn't inflate it.</td></tr>
+              <tr><td>Recon breaks</td><td>0.25</td><td><code>n / (n + 1)</code></td><td>A single break is already serious.</td></tr>
+              <tr><td>Off-hours</td><td>0.20</td><td><code>min(ratio, 1)</code></td><td>Already a proportion in [0,1].</td></tr>
+              <tr><td>Cycling</td><td>0.15</td><td><code>n / (n + 2)</code></td><td>Diminishing returns on repeats.</td></tr>
+              <tr><td>Duplicate PO</td><td>0.10</td><td><code>n / (n + 2)</code></td><td>Diminishing returns on repeats.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code">
+          <div class="code-head"><span class="lang">python · calculate_customer_risk</span><button class="copy-btn">Copy</button></div>
+          <pre><code>components = [
+    {"factor": "alert_rate",   "weight": 0.30, "value": alert_value},
+    {"factor": "recon_breaks", "weight": 0.25, "value": saturate(recon_break_count, 1)},
+    {"factor": "off_hours",    "weight": 0.20, "value": min(off_hours_ratio, 1.0)},
+    {"factor": "cycling",      "weight": 0.15, "value": saturate(cycling_count, 2)},
+    {"factor": "duplicate_po", "weight": 0.10, "value": saturate(duplicate_po_count, 2)},
+]
+score = round(100 * sum(c["weight"] * c["value"] for c in components))  # always 0..100</code></pre>
+        </div>
+
+        <div class="callout tip"><b>Why the saturating curve <code>n/(n+k)</code>?</b> It reaches 0.5 at
+        <code>k</code> events and approaches (but never hits) 1 as the count grows — so a customer with many
+        bad events scores higher than one with a few, without any single count exploding the score.</div>
+
+        <h2>Worked examples</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Customer</th><th>Signals</th><th>Score</th><th>Level</th></tr></thead>
+            <tbody>
+              <tr><td>Busy &amp; clean</td><td>50 tx, 2 alerts</td><td>1</td><td><span class="sev NONE">Record Only</span></td></tr>
+              <tr><td>Sparse</td><td>3 tx, 2 alerts</td><td>20</td><td><span class="sev LOW">Monitor</span></td></tr>
+              <tr><td>Mixed</td><td>alerts + breaks + off-hours</td><td>46</td><td><span class="sev HIGH">High Review</span></td></tr>
+              <tr><td>Extreme</td><td>all signals high</td><td>100</td><td><span class="sev CRITICAL">Immediate</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-mute)">Note the busy-but-clean customer scores <em>lower</em> than the
+        sparse one — exactly what the rate-based alert signal is designed to do.</p>
+
+        <h2>4 · Overall investigation risk (weighted composite)</h2>
+        <p>The final investigation score is a deterministic weighted blend of the three underlying models:</p>
+        <div class="code">
+          <div class="code-head"><span class="lang">python · calculate_overall_investigation_risk</span><button class="copy-btn">Copy</button></div>
+          <pre><code>overall_score = round(
+    0.40 * transaction_risk_score +
+    0.35 * behaviour_risk_score +
+    0.25 * customer_risk_score
+)</code></pre>
+        </div>
+        <p>Weights sum to <code>1.0</code>, so the overall score is a <em>convex combination</em> of three
+        already-bounded [0,100] scores — mathematically guaranteed to stay in [0,100] with no extra capping
+        needed. <strong>40% transaction</strong> (immediate red flags matter most for a decision right now) +
+        <strong>35% behaviour</strong> (pattern corroboration — is this a one-off or a habit?) +
+        <strong>25% customer</strong> (profile risk matters, but shouldn't outweigh direct evidence).</p>
+
+        <h2>End-to-end worked example</h2>
+        <p>Transaction: $5,000,000 (≈ full balance), 23:30 (off-hours), cycling pattern, duplicate PO,
+        unrecognised oracle.</p>
+        <div class="code">
+          <div class="code-head"><span class="lang">worked example</span><button class="copy-btn">Copy</button></div>
+          <pre><code>Transaction Risk = R-01(30) + R-02(40) + R-03(30) + R-05(35) = 135 → capped to 100 → Immediate Investigation
+Behaviour Risk   = 55  (multiple historical patterns corroborated)        → High Review
+Customer Risk    = 42  (mixed profile, weighted average of 5 factors)     → Monitor
+
+Overall = 0.40×100 + 0.35×55 + 0.25×42 = 40 + 19.25 + 10.5 = 69.75 → 70 → Immediate Investigation</code></pre>
+        </div>
+
+        <h2>Why this is mathematically defensible</h2>
+        <div class="grid cols-2">
+          <div class="card feature"><div class="ic">🔒</div><h3>Bounded by construction</h3><p>Every score ∈ [0,100]: additive scores via explicit <code>min(x,100)</code> capping; customer/overall scores via weights summing to 1 (convex combination) — no post-hoc capping ever needed.</p></div>
+          <div class="card feature"><div class="ic">📈</div><h3>Monotonic</h3><p>Sum, rate, saturating function, and weighted average are all non-decreasing in their inputs — more evidence of wrongdoing never lowers a score.</p></div>
+          <div class="card feature"><div class="ic">⚖️</div><h3>Volume-invariant profile score</h3><p>Rates/saturating transforms mean a customer with 1,000 clean transactions and 2 bad ones scores similarly to one with 10 transactions and 2 bad ones — raw activity volume can't dilute or inflate intrinsic risk.</p></div>
+          <div class="card feature"><div class="ic">🧾</div><h3>Fully traceable</h3><p>Every score returns a <code>contributors</code>/<code>explanation</code> payload naming the exact rules and points that fired — nothing is a hidden weight from a trained model, satisfying audit/compliance requirements.</p></div>
+        </div>
+        <p>Decomposing into transaction / behaviour / customer also avoids conflating <em>"what happened right
+        now"</em> with <em>"what this customer usually does"</em> — more explainable per audience (ops vs.
+        compliance vs. RM) and more resistant to one noisy signal dominating the decision.</p>
+      </section>
+
+      <!-- ===== FALSE POSITIVES CONTROL ===== -->
+      <section class="section" id="falsepos" data-title="False Positives Control">
+        <div class="eyebrow">◆ Core Logic</div>
+        <h1>False Positives Control Strategy</h1>
+        <p class="lead">Compliance teams suffer from <strong>alert fatigue</strong> — too many false alerts
+        make the system useless. We reduce false positives with <strong>logic teams can see and challenge</strong>,
+        <strong>full historical context</strong>, and <strong>audit trails</strong>, so decisions can be overturned
+        with documented business justification.</p>
+
+        <h2>The core principle: transparency beats blind scoring</h2>
+        <p>A black-box risk score (especially one built by an LLM) cannot be disputed. Our approach inverts this:</p>
+        <div class="grid cols-2">
+          <div class="card feature"><div class="ic">❌</div><h3>High-risk approach</h3><p>Single opaque score from AI → team cannot challenge it → false positives buried in noise.</p></div>
+          <div class="card feature"><div class="ic">✅</div><h3>Our approach</h3><p>Deterministic rules with evidence → team can challenge with business justification → audit trail preserved.</p></div>
+        </div>
+
+        <h2>Strategy 1: Four independent risk models</h2>
+        <p>Instead of one combined score, we compute four independent models and combine them transparently.
+        This allows teams to identify and dispute false positives at each layer:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Risk Model</th><th>What it measures</th><th>Weight</th><th>Why it helps</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Transaction Risk</strong></td><td>Current TX only (40%)</td><td>40%</td><td>Immediate red flags like off-hours withdrawal or large amount.</td></tr>
+              <tr><td><strong>Behaviour Risk</strong></td><td>Customer's patterns (35%)</td><td>35%</td><td>If off-hours is <em>normal</em> for this customer, behaviour risk stays low.</td></tr>
+              <tr><td><strong>Customer Risk</strong></td><td>Profile history (25%)</td><td>25%</td><td>A high-volume customer looks more risky, but rate-based signals account for it.</td></tr>
+              <tr><td><strong>Overall Risk</strong></td><td>Weighted composite</td><td>100%</td><td>Final decision is transparent and contestable at each layer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code">
+          <div class="code-head"><span class="lang">example · off-hours withdrawal</span><button class="copy-btn">Copy</button></div>
+          <pre><code>Transaction:  Off-hours flag (30 points) → Monitor
+Behaviour:    Customer's 30-day history = 92% off-hours → 5 points (normal for this customer)
+Customer:     International bank, time zone difference documented → 12 points
+Overall:      (30 × 0.40) + (5 × 0.35) + (12 × 0.25) = 18 → Record Only (not escalated)</code></pre>
+        </div>
+
+        <h2>Strategy 2: Proportional response (not binary alert/no-alert)</h2>
+        <p>Graduated risk thresholds prevent "alert everything" or "alert nothing" extremes:</p>
+        <div class="grid cols-4">
+          <div class="card"><span class="sev NONE">0–19</span><h3 style="margin:10px 0 2px">Record Only</h3><p style="margin:0;font-size:12px;color:var(--text-mute)">Log it, no escalation.</p></div>
+          <div class="card"><span class="sev LOW">20–39</span><h3 style="margin:10px 0 2px">Monitor</h3><p style="margin:0;font-size:12px;color:var(--text-mute)">Ops watches it; no manual review.</p></div>
+          <div class="card"><span class="sev HIGH">40–69</span><h3 style="margin:10px 0 2px">High Review</h3><p style="margin:0;font-size:12px;color:var(--text-mute)">Analyst reviews but not urgent.</p></div>
+          <div class="card"><span class="sev CRITICAL">70–100</span><h3 style="margin:10px 0 2px">Immediate</h3><p style="margin:0;font-size:12px;color:var(--text-mute)">Escalate immediately.</p></div>
+        </div>
+        <p class="callout info"><b>Result:</b> A transaction scoring 25 gets <em>monitored</em>, not <em>escalated</em>,
+        reducing noise while keeping the system sensitive to real threats.</p>
+
+        <h2>Strategy 3: Complete historical timeline (no data gaps)</h2>
+        <p>Warehouse updates run once daily. A transaction at 09:45 and another at 11:20 on the same day
+        both investigated at 15:30 need to see <em>each other</em> to detect patterns. Our solution merges three sources:</p>
+        <div class="grid cols-3" style="margin:20px 0 30px">
+          <div class="card stat"><div class="num" style="font-size:14px">1</div><div class="lbl">Warehouse Historical</div><div class="muted" style="font-size:11px">Before today 00:00</div></div>
+          <div class="card stat"><div class="num" style="font-size:14px">+</div><div class="lbl">Same-Day TXs</div><div class="muted" style="font-size:11px">00:00 to investigation time</div></div>
+          <div class="card stat"><div class="num" style="font-size:14px">=</div><div class="lbl">Complete Timeline</div><div class="muted" style="font-size:11px">No data gaps</div></div>
+        </div>
+        <p><strong>Effect:</strong> Pattern-based false negatives (rules missed because history was incomplete)
+        are eliminated. Prevents the follow-up false positives when the missed pattern appears later and
+        triggers harder scrutiny.</p>
+
+        <h2>Strategy 4: Evidence-backed rules, not AI discretion</h2>
+        <p>All eight rules are deterministic and transparent:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rule</th><th>Detection Logic</th><th>Contestable</th></tr></thead>
+            <tbody>
+              <tr><td><code>R-01</code> Off-Hours</td><td><code>hour ∉ [expected_window_start, expected_window_end]</code></td><td>✅ Challenge: "Customer is in different timezone"</td></tr>
+              <tr><td><code>R-02</code> Full Balance</td><td><code>amount ≥ 0.98 × balance</code></td><td>✅ Challenge: "Threshold should be 0.99 for this tier"</td></tr>
+              <tr><td><code>R-03</code> Cycling</td><td><code>pattern = cycling AND count ≥ 3 in 30d</code></td><td>✅ Challenge: "Customer liquidating for known business reason"</td></tr>
+              <tr><td><code>R-04</code> Recon Break</td><td><code>|delta| ≥ 5% of on-chain value</code></td><td>✅ Challenge: "Timing difference, not an actual break"</td></tr>
+              <tr><td><code>R-05</code> Unknown Oracle</td><td><code>oracle_id ∉ approved_list</code></td><td>✅ Challenge: "New oracle, already approved by ops"</td></tr>
+              <tr><td colspan="3" style="text-align:left;padding:8px">Each rule fires because its evidence is met. No secret calculations or ML inference.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Strategy 5: Enrichment + business justification (severity reduction without deletion)</h2>
+        <p>When a rule fires but business context overrides the alert:</p>
+        <div class="callout">
+          <strong>Policy:</strong> Rule evidence is <em>never deleted</em> from the audit record. Instead,
+          enrichment fields can document approved business justification, and the <em>severity</em> can be downgraded
+          while the <em>evidence</em> remains intact.
+        </div>
+        <div class="code">
+          <div class="code-head"><span class="lang">example · enrichment override</span><button class="copy-btn">Copy</button></div>
+          <pre><code>Original:
+  Rule R-01 (Off-Hours Activity)
+  Severity: HIGH
+  Score: 30
+  Evidence: hour=23, expected_window=[9,17]
+
+Enrichment adds business justification:
+  Enrichment: "Customer international, time zone UTC+12, approval ID: BJ-2024-001"
+  Severity reduced to: MEDIUM (or LOW, depending on governance)
+  Score reduced to: 10 (or 0)
+
+Audit trail preserves both:
+  - Original rule fire + evidence
+  - Justification + approval ID
+  - Who / when severity was reduced</code></pre>
+        </div>
+
+        <h2>Strategy 6: Audience-specific visibility reduces confusion</h2>
+        <p>Different roles see different evidence detail. This prevents junior staff from misinterpreting
+        rules (and creating false positives in their downstream actions):</p>
+        <div class="grid cols-2">
+          <div class="card feature"><div class="ic">👨‍⚖️</div><h3>Compliance Officer</h3><p>Full rule codes, evidence, and regulatory refs. Can challenge with precision.</p></div>
+          <div class="card feature"><div class="ic">👥</div><h3>Relationship Manager</h3><p>Plain-English summary only (rule codes hidden). Knows enough to ask customer, not enough to argue.</p></div>
+          <div class="card feature"><div class="ic">📋</div><h3>Auditor</h3><p>Control mapping + reproducibility proof. No confusion about why it fired.</p></div>
+          <div class="card feature"><div class="ic">📜</div><h3>FCA Examiner</h3><p>Regulatory frame + systems assessment. Sees whether controls are adequate.</p></div>
+        </div>
+
+        <h2>Strategy 7: Deterministic fallback (no AI uncertainty)</h2>
+        <p>When the AI layer (Gemini) is unavailable, narratives fall back to audience-specific templates.
+        The deterministic findings (rules, scores, evidence) are <em>never</em> altered — only the explanation
+        voice changes. This eliminates the "AI was unavailable so the narrative is missing" false negative.</p>
+
+        <h2>Worked example: false positive dispute</h2>
+        <div class="callout">
+          <p><strong>Scenario:</strong> Customer C001 (international logistics company) receives alert for
+          off-hours withdrawal on Thursday 23:40. Compliance officer disputes it.</p>
+          <p><strong>What the officer sees:</strong></p>
+          <ul style="margin:10px 0 15px; padding-left:20px">
+            <li><code>R-01</code> triggered: hour=23, expected_window=[9,17]</li>
+            <li>Transaction risk: 30 points (off-hours only)</li>
+            <li>Behaviour risk: 5 points (customer's 30-day history = 94% off-hours)</li>
+            <li>Customer risk: 8 points (profile: international, high volume, no prior alerts)</li>
+            <li><strong>Overall risk: 18 → Record Only</strong></li>
+          </ul>
+          <p><strong>Officer challenges:</strong> "This customer is in Singapore (UTC+8). Thursday 23:40 here is Friday 15:40 there — fully in business hours. Customer context is documented in file BJ-2024-001."</p>
+          <p><strong>Result:</strong> Enrichment adds time-zone justification. Rule R-01 evidence stays in audit. Severity reduced to NONE. System learns this customer pattern.</p>
+        </div>
+
+        <h2>When false positives are acceptable (and why)</h2>
+        <p>In compliance, <em>some</em> false positives are necessary — the cost of missing a real incident
+        is regulatory penalty, not operational friction. But they should be:</p>
+        <ul>
+          <li><strong>Explainable</strong> — the officer can read why it fired.</li>
+          <li><strong>Contestable</strong> — the officer can provide business context to override it.</li>
+          <li><strong>Auditable</strong> — the system records why it was dismissed and who approved it.</li>
+          <li><strong>Proportional</strong> — low-confidence alerts don't trigger expensive manual review.</li>
+        </ul>
+        <p>Our platform delivers all four. The alternative — an opaque LLM score — delivers none.</p>
+      </section>
+
+      <!-- ===== RECONCILIATION ===== -->
+      <section class="section" id="reconciliation" data-title="Reconciliation">
+        <div class="eyebrow">◆ Core Logic</div>
+        <h1>Reconciliation</h1>
+        <p class="lead">On-chain proves what actually settled; off-chain is what the bank's books say.
+        A non-zero delta means they disagree — the core signal behind <code>R-04</code>.</p>
+
+        <h2>Severity bands</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Condition</th><th>Severity</th></tr></thead>
+            <tbody>
+              <tr><td><code>|delta| = 0</code></td><td><span class="sev NONE">NONE</span> (reconciled)</td></tr>
+              <tr><td><code>|delta| ≥ 5% of on-chain</code></td><td><span class="sev CRITICAL">CRITICAL</span></td></tr>
+              <tr><td><code>|delta| ≥ 1% of on-chain</code></td><td><span class="sev HIGH">HIGH</span></td></tr>
+              <tr><td>otherwise (non-zero)</td><td><span class="sev LOW">LOW</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code">
+          <div class="code-head"><span class="lang">python · evaluate_reconciliation</span><button class="copy-btn">Copy</button></div>
+          <pre><code>delta = round(off_chain_total - on_chain_total, 2)
+if abs(delta) == 0:                          severity = "NONE"
+elif abs(delta) >= 0.05 * on_chain_total:    severity = "CRITICAL"
+elif abs(delta) >= 0.01 * on_chain_total:    severity = "HIGH"
+else:                                        severity = "LOW"</code></pre>
+        </div>
+
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart LR
+    OC["Off-chain books = 48,000,000"] --> D{delta}
+    ONC["On-chain total = 45,000,000"] --> D
+    D -->|"3,000,000 = 6.7%"| CRIT["CRITICAL — reconciliation break"]
+    classDef bad fill:#3a0808,stroke:#f87171,color:#fff;
+    class CRIT bad;
+          </pre>
+          <div class="caption">Sample data: a 3M delta on a 45M on-chain total is 6.7% → CRITICAL.</div>
+        </div>
+      </section>
+
+      <!-- ===== AI NARRATIVE ===== -->
+      <section class="section" id="narrative" data-title="AI Narrative">
+        <div class="eyebrow">◆ Core Logic</div>
+        <h1>Audience-Aware AI Narrative</h1>
+        <p class="lead">The deterministic engine produces the <strong>facts</strong>; the AI layer only
+        <strong>explains</strong> them. The same findings are rewritten in four distinct voices — the
+        model never changes a score, severity or triggered rule.</p>
+
+        <div class="callout warn">
+          <strong>Hard guardrail.</strong> Risk scores, severities and triggered rules come from the
+          rule engine and are injected as fixed facts. The system prompt forbids the model from altering,
+          recomputing, disputing or inventing any of them — it may only contextualise them for the reader.
+        </div>
+
+        <h2>The four audiences</h2>
+        <p>One transaction, four readers, four completely different explanations. Each profile sets a
+        distinct persona, tone, focus and output structure.</p>
+        <div class="grid cols-2">
+          <div class="card">
+            <div class="pill">compliance_officer</div>
+            <h3>Compliance Officer</h3>
+            <p>Direct, operational, evidence-driven. Answers <em>what happened, which controls triggered,
+            and which investigation action is proportionate</em>.</p>
+            <p class="muted">Sections: Assessment · Key findings · Recommended actions</p>
+          </div>
+          <div class="card">
+            <div class="pill">relationship_manager</div>
+            <h3>Relationship Manager</h3>
+            <p>Plain-English and tactful — no jargon or rule codes. Focuses on client impact and how to
+            ask for context <em>without tipping the client off</em>.</p>
+            <p class="muted">Sections: What this means · Client impact · Suggested next step</p>
+          </div>
+          <div class="card">
+            <div class="pill">internal_auditor</div>
+            <h3>Auditor</h3>
+            <p>Precise and evidence-led. Maps every triggered rule to a control and stresses that the
+            score is <em>reproducible</em> from the same inputs.</p>
+            <p class="muted">Sections: Audit observation · Evidence &amp; control mapping · Verification notes</p>
+          </div>
+          <div class="card">
+            <div class="pill">fca_examiner</div>
+            <h3>FCA Examiner</h3>
+            <p>Formal and regulatory. Frames exposure against FCA expectations and control adequacy
+            without legal conclusions.</p>
+            <p class="muted">Sections: Regulatory summary · Systems &amp; controls assessment · Regulatory considerations</p>
+          </div>
+        </div>
+
+        <h2>How a narrative is built</h2>
+        <div class="diagram">
+          <pre class="mermaid">
+flowchart LR
+    RE["Rule engine result — score · severity · rules · evidence"] --> FACTS["Fixed facts block"]
+    AUD["Audience profile — persona · tone · focus · sections"] --> SYS["System prompt (+ guardrails)"]
+    FACTS --> PROMPT["User prompt"]
+    SYS --> LLM["Gemini Flash (latest)"]
+    PROMPT --> LLM
+    LLM --> OUT["Structured narrative"]
+    FACTS -. offline .-> TPL["Audience template fallback"]
+    TPL --> OUT
+    classDef core fill:#1b2a52,stroke:#6d8bff,color:#e6ecff;
+    class LLM core;
+          </pre>
+          <div class="caption">Identical facts, per-audience persona → one structured narrative. If Gemini is
+          unavailable, an audience-specific template produces the same four voices offline.</div>
+        </div>
+
+        <h2>Prompt structure</h2>
+        <p>Every request sends a <strong>system prompt</strong> (who you are, tone, guardrails, required
+        headings) plus a <strong>user prompt</strong> carrying the immutable findings block.</p>
+        <div class="code">
+          <div class="code-head"><span class="lang">system prompt · fca_examiner</span><button class="copy-btn">Copy</button></div>
+          <pre><code>You are writing as a UK Financial Conduct Authority examiner...
+STRICT GUARDRAILS:
+  - The risk scores, severity levels and triggered rules are produced by a
+    deterministic rule engine. You must NOT change, recompute, dispute or invent any of them.
+  - Do not introduce facts, figures, names or transactions not in the findings provided.
+FOCUS ON:
+  - the regulatory exposure and any potential breach of FCA expectations
+  - whether the firm's systems and controls (SYSC) appear adequate
+  - evidence-backed control interpretation without unsupported legal conclusions
+STRUCTURE ... Regulatory summary, Systems and controls assessment, Regulatory considerations.</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-head"><span class="lang">user prompt · fixed facts</span><button class="copy-btn">Copy</button></div>
+          <pre><code>DETERMINISTIC FINDINGS (treat as fixed facts; do not alter any number, severity or rule):
+- Transaction hash: 0xseed001
+- Summary: Near full-balance withdrawal outside business hours
+- Transaction risk score: 70/100 (Immediate Investigation)
+- Customer rolling-behaviour risk score: 46/100 (High Review)
+- Ledger reconciliation: CRITICAL (off-chain vs on-chain delta 3000000)
+- Triggered rules:
+  - [R-02] Full-Balance Withdrawal (severity CRITICAL, score 40). Evidence: amount=490000, balance=500000
+  - [R-01] Off-Hours Activity (severity HIGH, score 30). Evidence: hour=3, expected_window=[9, 17]</code></pre>
+        </div>
+
+        <h2>Model settings &amp; resilience</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Aspect</th><th>Choice</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Model</td><td><code>gemini-flash-latest</code></td><td>Rolling &ldquo;latest flash&rdquo; alias so narratives keep working as Google retires dated model ids; override via <code>GEMINI_MODEL</code>.</td></tr>
+              <tr><td>Temperature</td><td><code>0.2</code></td><td>Low, so the narrative stays faithful to the fixed findings.</td></tr>
+              <tr><td>Prompt split</td><td><code>system</code> + <code>prompt</code></td><td>Persona &amp; guardrails held separate from the immutable facts.</td></tr>
+              <tr><td>Offline fallback</td><td>Audience template</td><td>Same four structured voices even when Gemini is down — demos never break.</td></tr>
+              <tr><td>Mode flag</td><td><code>gemini_flash</code> / <code>template_fallback</code></td><td>The dashboard shows which path produced the text.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Source: <code>backend/app/core/narrator.py</code> — profiles, prompt builders and the
+        deterministic fallback all live here.</p>
+      </section>
+
+      <!-- ===== DATA MODEL ===== -->
+      <section class="section" id="datamodel" data-title="Data Model">
+        <div class="eyebrow">◆ Reference</div>
+        <h1>Data Model &amp; Traceability</h1>
+        <p class="lead">Every displayed finding must map to a source hash, a triggered rule with
+        evidence, a score contribution, and the narrative generated from those facts.</p>
+
+        <h2>Table reference — what each table contains</h2>
+        <p>Plain-English contents of every table (source: <code>infrastructure/db/migrations/0001_init.sql</code> and
+        <code>0002_offchain_customer.sql</code>), grouped by medallion schema.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Schema</th><th>Table / view</th><th>Contains</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill">raw</span></td><td><code>onchain_transactions</code></td><td>Raw on-chain facts as ingested from Fabric: <code>tx_hash</code>, <code>scenario_hash</code>, <code>block_number</code>, <code>block_timestamp</code>, <code>from_addr</code>/<code>to_addr</code>, <code>value_wei</code>, <code>receipt_status</code>, full <code>raw_payload</code> (JSONB), ingestion metadata.</td></tr>
+              <tr><td><span class="pill">raw</span></td><td><code>offchain_context</code></td><td>Arbitrary off-chain enrichment snapshots per transaction/client: <code>tx_hash</code>, <code>client_id</code>, <code>snapshot</code> (JSONB), <code>source</code>.</td></tr>
+              <tr><td><span class="pill">raw</span></td><td><code>offchain_customers</code></td><td>Bank customer master data that never exists on-chain: <code>client_id</code>, <code>name_enc</code> (encrypted), <code>kyc_status</code>, <code>account_type</code>, <code>balance</code>, <code>daily_limit</code>, <code>expected_window_start/end</code>.</td></tr>
+              <tr><td><span class="pill">raw</span></td><td><code>offchain_ledger</code></td><td>Bank ledger snapshots used for on-chain/off-chain reconciliation: <code>client_id</code>, <code>asset</code>, <code>off_chain_balance</code>, <code>on_chain_balance</code>, <code>recon_delta</code>, <code>reconciled</code>, <code>snapshot_time</code>.</td></tr>
+              <tr><td><span class="pill accent">stage</span></td><td><code>transactions</code></td><td>Cleaned/typed transaction records: <code>tx_hash</code>, <code>transaction_id</code>, <code>client_id</code>, <code>amount</code>, <code>currency</code>, <code>event_time</code>, <code>hour_of_day</code>, <code>function_name</code>, <code>pattern</code> (e.g. cycling/recon_break), <code>quality_flags</code>, <code>sensitive_enc</code> (encrypted PII).</td></tr>
+              <tr><td><span class="pill accent">stage</span></td><td><code>client_registry</code></td><td>Typed client reference data: <code>client_id</code>, <code>name_enc</code> (encrypted), <code>balance</code>, <code>daily_limit</code>, <code>expected_window_start/end</code>.</td></tr>
+              <tr><td><span class="pill green">curated</span></td><td><code>transaction_intelligence</code></td><td>Final per-transaction scoring output — the serving layer: <code>tx_hash</code>, <code>transaction_id</code>, <code>client_id</code>, <code>amount</code>, <code>event_time</code>, <code>risk_score</code>, <code>risk_level</code>, <code>summary</code> (AI narrative), <code>model_mode</code>, <code>run_id</code>. Indexed by client, level, created_at.</td></tr>
+              <tr><td><span class="pill green">curated</span></td><td><code>rule_evaluations</code></td><td>Every rule that fired per transaction: <code>tx_hash</code>, <code>rule_code</code> (R-01…R-08), <code>rule_name</code>, <code>severity</code>, <code>score</code>, <code>evidence</code> (JSONB), <code>run_id</code>. Unique per <code>(tx_hash, rule_code)</code>.</td></tr>
+              <tr><td><span class="pill green">curated</span></td><td><code>customer_risk</code></td><td>Rolling customer behaviour-risk profile: <code>client_id</code>, <code>window_start/end</code>, <code>window_days</code>, <code>customer_risk_score</code>, <code>customer_risk_level</code>, <code>features</code> (JSONB — alert rate, recon breaks, cycling count, etc.).</td></tr>
+              <tr><td>audit</td><td><code>pipeline_events</code></td><td>Immutable pipeline execution log: <code>run_id</code>, <code>tx_hash</code>, <code>stage</code> (decode/enrich/rules/score/etc.), <code>status</code>, <code>details</code> (JSONB), <code>created_at</code>.</td></tr>
+              <tr><td>audit</td><td><code>access_log</code></td><td>Who accessed what: <code>user_role</code>, <code>action</code>, <code>tx_hash</code>, <code>request_id</code>, <code>created_at</code>.</td></tr>
+              <tr><td>reporting</td><td><code>client_30day</code> <em>(view)</em></td><td>Joins <code>curated.transaction_intelligence</code> + <code>curated.rule_evaluations</code> (grouped, with a <code>rule_count</code>) — powers the role-gated 30-day regulatory PDF export.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Warehouse schema (raw → stage → curated → audit)</h2>
+        <p>The Postgres warehouse models the medallion layers as schemas. On-chain facts land in
+        <code>raw</code>, are typed and encrypted into <code>stage</code>, scored into
+        <code>curated</code> (the serving layer), with full lineage in <code>audit</code>.
+        The transaction hash and <code>client_id</code> are the join keys across layers.</p>
+        <div class="diagram">
+          <pre class="mermaid">
+erDiagram
+    RAW_ONCHAIN_TRANSACTIONS ||--|| STAGE_TRANSACTIONS : "tx_hash typed"
+    RAW_OFFCHAIN_CONTEXT }o--|| STAGE_TRANSACTIONS : "tx_hash context"
+    RAW_OFFCHAIN_CONTEXT }o--|| RAW_OFFCHAIN_CUSTOMERS : "client_id bridge"
+    RAW_OFFCHAIN_CUSTOMERS ||--|| STAGE_CLIENT_REGISTRY : "client_id"
+    STAGE_TRANSACTIONS }o--|| STAGE_CLIENT_REGISTRY : "client_id owns"
+    STAGE_TRANSACTIONS ||--|| CURATED_TRANSACTION_INTELLIGENCE : "tx_hash scored"
+    STAGE_CLIENT_REGISTRY ||--o{ CURATED_CUSTOMER_RISK : "client_id"
+    RAW_OFFCHAIN_CUSTOMERS ||--o{ RAW_OFFCHAIN_LEDGER : "client_id snapshots"
+    CURATED_TRANSACTION_INTELLIGENCE ||--o{ CURATED_RULE_EVALUATIONS : "tx_hash rules"
+    CURATED_TRANSACTION_INTELLIGENCE ||--o{ AUDIT_PIPELINE_EVENTS : "tx_hash lineage"
+    CURATED_TRANSACTION_INTELLIGENCE ||--o{ AUDIT_ACCESS_LOG : "tx_hash access"
+
+    RAW_ONCHAIN_TRANSACTIONS {
+      text tx_hash PK
+      text scenario_hash
+      text block_number
+      bigint block_timestamp
+      text from_addr
+      text to_addr
+      numeric value_wei
+      text receipt_status
+      jsonb raw_payload
+      text ingestion_id
+    }
+    RAW_OFFCHAIN_CONTEXT {
+      bigserial id PK
+      text tx_hash
+      text client_id
+      jsonb snapshot
+      text source
+    }
+    RAW_OFFCHAIN_CUSTOMERS {
+      text client_id PK
+      text name_enc
+      text kyc_status
+      text account_type
+      numeric balance
+      numeric daily_limit
+      int expected_window_start
+      int expected_window_end
+    }
+    RAW_OFFCHAIN_LEDGER {
+      bigserial id PK
+      text client_id
+      text asset
+      numeric off_chain_balance
+      numeric on_chain_balance
+      numeric recon_delta
+      boolean reconciled
+    }
+    STAGE_TRANSACTIONS {
+      text tx_hash PK
+      text transaction_id
+      text scenario_hash
+      text client_id
+      numeric amount
+      timestamptz event_time
+      int hour_of_day
+      text function_name
+      text pattern
+      jsonb sensitive_enc
+    }
+    STAGE_CLIENT_REGISTRY {
+      text client_id PK
+      text name_enc
+      numeric balance
+      numeric daily_limit
+      int expected_window_start
+      int expected_window_end
+    }
+    CURATED_TRANSACTION_INTELLIGENCE {
+      text tx_hash PK
+      text transaction_id
+      text client_id
+      numeric amount
+      int risk_score
+      text risk_level
+      text summary
+      text model_mode
+      text run_id
+    }
+    CURATED_RULE_EVALUATIONS {
+      bigserial id PK
+      text tx_hash FK
+      text rule_code
+      text severity
+      int score
+      jsonb evidence
+      text run_id
+    }
+    CURATED_CUSTOMER_RISK {
+      bigserial id PK
+      text client_id
+      int customer_risk_score
+      text customer_risk_level
+      jsonb features
+    }
+    AUDIT_PIPELINE_EVENTS {
+      bigserial id PK
+      text run_id
+      text tx_hash
+      text stage
+      text status
+      jsonb details
+    }
+    AUDIT_ACCESS_LOG {
+      bigserial id PK
+      text user_role
+      text action
+      text tx_hash
+      text request_id
+    }
+          </pre>
+          <div class="caption">Postgres schemas: <code>raw</code> (landing) → <code>stage</code> (typed/encrypted) → <code>curated</code> (serving) → <code>audit</code> (lineage + access). A <code>reporting.client_30day</code> view joins curated intelligence with rule counts.</div>
+        </div>
+
+        <h2>Entity relationship table (data warehouse)</h2>
+        <p>Every displayed finding is reachable from a hash through the relationships below. Source:
+        <code>infrastructure/db/migrations/</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Table</th><th>Layer</th><th>Grain</th><th>Primary key</th><th>Join key(s)</th><th>Relationships</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><code>raw.onchain_transactions</code></td>
+                <td>raw</td>
+                <td>One row per on-chain tx (immutable landing)</td>
+                <td><code>tx_hash</code></td>
+                <td><code>tx_hash</code></td>
+                <td>1 → 1 <code>stage.transactions</code></td>
+              </tr>
+              <tr>
+                <td><code>raw.offchain_context</code></td>
+                <td>raw</td>
+                <td>One row per off-chain snapshot per tx</td>
+                <td><code>id</code></td>
+                <td><code>tx_hash</code>, <code>client_id</code></td>
+                <td>many → 1 <code>stage.transactions</code>; the bridge that maps a <code>tx_hash</code> to a customer (<code>client_id</code> → <code>raw.offchain_customers</code>)</td>
+              </tr>
+              <tr>
+                <td><code>raw.offchain_customers</code></td>
+                <td>raw</td>
+                <td>One row per bank customer (master)</td>
+                <td><code>client_id</code></td>
+                <td><code>client_id</code></td>
+                <td>1 → 1 <code>stage.client_registry</code></td>
+              </tr>
+              <tr>
+                <td><code>raw.offchain_ledger</code></td>
+                <td>raw</td>
+                <td>Bank ledger snapshot for reconciliation</td>
+                <td><code>id</code></td>
+                <td><code>client_id</code></td>
+                <td>many → 1 customer; feeds recon_delta</td>
+              </tr>
+              <tr>
+                <td><code>stage.transactions</code></td>
+                <td>stage</td>
+                <td>Typed, cleaned, sensitive-encrypted tx</td>
+                <td><code>tx_hash</code></td>
+                <td><code>tx_hash</code>, <code>client_id</code></td>
+                <td>1 → 1 <code>curated.transaction_intelligence</code>; many → 1 <code>stage.client_registry</code> (<code>client_id</code>)</td>
+              </tr>
+              <tr>
+                <td><code>stage.client_registry</code></td>
+                <td>stage</td>
+                <td>Typed client dimension</td>
+                <td><code>client_id</code></td>
+                <td><code>client_id</code></td>
+                <td>1 → many <code>curated.customer_risk</code></td>
+              </tr>
+              <tr>
+                <td><code>curated.transaction_intelligence</code></td>
+                <td>curated</td>
+                <td>One scored row per tx (serving layer)</td>
+                <td><code>tx_hash</code></td>
+                <td><code>tx_hash</code>, <code>client_id</code></td>
+                <td>1 → many rule_evaluations / pipeline_events / access_log</td>
+              </tr>
+              <tr>
+                <td><code>curated.rule_evaluations</code></td>
+                <td>curated</td>
+                <td>One row per triggered rule per tx</td>
+                <td><code>id</code> (unique <code>tx_hash,rule_code</code>)</td>
+                <td><code>tx_hash</code></td>
+                <td>many → 1 transaction</td>
+              </tr>
+              <tr>
+                <td><code>curated.customer_risk</code></td>
+                <td>curated</td>
+                <td>Rolling behaviour risk per client per window</td>
+                <td><code>id</code></td>
+                <td><code>client_id</code></td>
+                <td>many → 1 client dimension</td>
+              </tr>
+              <tr>
+                <td><code>audit.pipeline_events</code></td>
+                <td>audit</td>
+                <td>One row per processing step</td>
+                <td><code>id</code></td>
+                <td><code>run_id</code>, <code>tx_hash</code></td>
+                <td>many → 1 transaction (lineage)</td>
+              </tr>
+              <tr>
+                <td><code>audit.access_log</code></td>
+                <td>audit</td>
+                <td>One row per role-gated access</td>
+                <td><code>id</code></td>
+                <td><code>tx_hash</code></td>
+                <td>many → 1 transaction (access trail)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip"><b>Cardinality at a glance.</b>
+        <code>raw.onchain_transactions 1—1 stage.transactions 1—1 curated.transaction_intelligence 1—* curated.rule_evaluations</code>;
+        <code>raw.offchain_customers 1—1 stage.client_registry 1—* curated.customer_risk</code>;
+        <code>raw.offchain_customers 1—* raw.offchain_ledger</code>.
+        The two chains are <b>not independent</b>: they meet on <code>client_id</code> — <code>raw.offchain_context</code>
+        maps each <code>tx_hash</code> to a customer, and <code>stage.transactions *—1 stage.client_registry</code>.
+        There are no enforced foreign keys (raw is an immutable landing zone); <code>tx_hash</code> and
+        <code>client_id</code> are join-by-convention keys that tie the ledger, the scores, the
+        evidence and the audit trail together.</div>
+
+        <h2>Warehouse layers</h2>
+        <div class="grid cols-4">
+          <div class="card feature"><div class="ic">🥚</div><h3>raw</h3><p>As-ingested customers, ledger, on-chain payloads.</p></div>
+          <div class="card feature"><div class="ic">🧱</div><h3>stage</h3><p>Cleaned, typed intermediate records.</p></div>
+          <div class="card feature"><div class="ic">💎</div><h3>curated</h3><p>Scored insights + customer_risk for the UI.</p></div>
+          <div class="card feature"><div class="ic">📚</div><h3>audit</h3><p>End-to-end processing trail.</p></div>
+        </div>
+
+        <h2>Traceability chain</h2>
+        <ol>
+          <li>Source transaction hash.</li>
+          <li>Triggered rule + evidence payload.</li>
+          <li>Final risk-score contribution.</li>
+          <li>Narrative generated from those facts.</li>
+        </ol>
+      </section>
+
+      <!-- ===== API ===== -->
+      <section class="section" id="api" data-title="API Reference">
+        <div class="eyebrow">◆ Reference</div>
+        <h1>API Reference</h1>
+        <p class="lead">FastAPI backend on <code>http://localhost:8000</code>. Interactive Swagger UI at
+        <code>/docs</code>.</p>
+
+        <div class="grid cols-2">
+          <div class="card"><span class="pill accent">GET</span> <code>/api/health</code><p style="margin-top:10px">Service health status.</p></div>
+          <div class="card"><span class="pill accent">GET</span> <code>/api/transactions/{hash}</code><p style="margin-top:10px">Legacy transaction intelligence payload for one hash.</p></div>
+          <div class="card"><span class="pill primary">POST</span> <code>/api/narratives</code><p style="margin-top:10px">Create or return a cached audience-aware narrative.</p></div>
+          <div class="card"><span class="pill primary">POST</span> <code>/api/investigations/{tx_hash}</code><p style="margin-top:10px">Primary dashboard endpoint with audience profile, filtered context, optional narrative, and warehouse write status.</p></div>
+          <div class="card"><span class="pill accent">GET</span> <code>/api/audience-profiles</code><p style="margin-top:10px">Returns canonical audience profiles and default selector value.</p></div>
+          <div class="card"><span class="pill accent">GET</span> <code>/api/anomalies</code><p style="margin-top:10px">Latest high &amp; critical anomalies.</p></div>
+          <div class="card"><span class="pill primary">POST</span> <code>/api/ingest</code><p style="margin-top:10px">Run rules + risk over all scenarios into the warehouse.</p></div>
+          <div class="card"><span class="pill accent">GET</span> <code>/api/reports/{client_id}</code><p style="margin-top:10px">Audience-aware 30-day report payload (JSON).</p></div>
+          <div class="card"><span class="pill accent">GET</span> <code>/api/reports/{client_id}/pdf</code><p style="margin-top:10px">Audience-aware PDF report export.</p></div>
+          <div class="card"><span class="pill accent">GET</span> <code>/api/ai-status</code><p style="margin-top:10px">Active AI provider/model and whether it is usable.</p></div>
+          <div class="card"><span class="pill primary">POST</span> <code>/api/ai/toggle</code><p style="margin-top:10px">Runtime kill-switch: enable/disable Gemini narration.</p></div>
+          <div class="card"><span class="pill accent">GET</span> <code>/api/fabric/status</code><p style="margin-top:10px">Fabric gateway health and current DLT source (live vs seed).</p></div>
+          <div class="card"><span class="pill primary">POST</span> <code>/api/fabric/toggle</code><p style="margin-top:10px">Switch between the live Fabric ledger and seed fallback.</p></div>
+          <div class="card"><span class="pill primary">POST</span> <code>/api/customers/{client_id}/period-narrative</code><p style="margin-top:10px">Customer behaviour narrative for a preset range (today · last_7 · last_30 · last_90).</p></div>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-mute)">Full interactive contract for all 14 endpoints is at <code>/docs</code> (Swagger UI).</p>
+
+        <h2>Narrative request</h2>
+        <div class="code">
+          <div class="code-head"><span class="lang">POST /api/narratives</span><button class="copy-btn">Copy</button></div>
+          <pre><code>{
+  "tx_hash": "0xseed002",
+  "audience": "compliance_officer"
+}
+// audiences: compliance_officer | relationship_manager | internal_auditor | fca_examiner
+// aliases supported: external_auditor -> internal_auditor</code></pre>
+        </div>
+
+  <h2>Investigation request</h2>
+  <div class="code">
+    <div class="code-head"><span class="lang">POST /api/investigations/{tx_hash}</span><button class="copy-btn">Copy</button></div>
+    <pre><code>/api/investigations/0xseed002?audience=compliance_officer&history_days=30
+
+Response includes:
+- audience, audience_profile, available_audiences
+- investigation (transaction, customer, risks, rules, evidence, recommendations, timeline)
+- narrative (optional), cached, warehouse</code></pre>
+  </div>
+
+        <h2>Transaction response shape</h2>
+        <div class="code">
+          <div class="code-head"><span class="lang">GET /api/transactions/{hash}</span><button class="copy-btn">Copy</button></div>
+          <pre><code>{
+  "hash": "0xseed002",
+  "timestamp": "…",
+  "decoded": { … },
+  "enriched": { … },
+  "triggered_rules": [ { "code": "R-01", "score": 30, "severity": "HIGH", "evidence": {…} } ],
+  "behaviour_risk": { "score": 35, "level": "Monitor", "contributors": [ … ] },
+  "risk_score": 70,
+  "risk_level": "Immediate Investigation",
+  "customer_risk": { "customer_risk_score": 46, "factors": [ … ] },
+  "overall_investigation_risk": { "score": 52, "level": "High Review" },
+  "reconciliation": { "recon_delta": 3000000, "severity": "CRITICAL" },
+  "summary": "…"
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- ===== SETUP ===== -->
+      <section class="section" id="setup" data-title="Setup Guide">
+        <div class="eyebrow">◆ Getting Started</div>
+        <h1>Setup Guide</h1>
+        <p class="lead">From <code>git clone</code> to a running app — wallets, sample records, ingestion and
+        dashboard. No blockchain knowledge required.</p>
+
+        <div class="callout info"><b>Only prerequisite:</b> Docker Desktop (running, ≥ 8 GB RAM) and Git.
+        Add a Gemini API key in `.env` for live AI narratives; otherwise template fallback mode is used.
+        No manual Python, Node, Postgres, or Fabric installs.</div>
+
+        <h2>Step by step</h2>
+        <ol class="steps">
+          <li>
+            <h3>Get the code</h3>
+            <div class="code"><div class="code-head"><span class="lang">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>git clone &lt;your-repo-url&gt; blockbusters-lbg-hack2026
+cd blockbusters-lbg-hack2026</code></pre></div>
+          </li>
+          <li>
+            <h3>Create your env file</h3>
+            <p>Optional for baseline startup, but recommended for AI narratives.</p>
+            <div class="code"><div class="code-head"><span class="lang">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>Copy-Item .env.example .env
+# Ensure these values exist:
+# FABRIC_GATEWAY_URL=http://fabric-gateway:3001
+# GEMINI_API_KEY=&lt;your_google_ai_studio_key&gt;</code></pre></div>
+          </li>
+          <li>
+            <h3>Start everything (builds Docker images)</h3>
+            <p>First run downloads base images and builds the backend + frontend from their
+            Dockerfiles — this takes a few minutes. Re-run any time you change code.</p>
+            <div class="code"><div class="code-head"><span class="lang">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code>docker compose up -d --build
+docker compose ps   # wait for postgres + fabric-network = healthy</code></pre></div>
+          </li>
+          <li>
+            <h3>Load data — three stages, in order</h3>
+            <p>All three run <strong>inside the backend container</strong> (no local Python needed).
+            Stage 1 creates the sample records incl. 348 historical rows, stage 2 commits customers +
+            transactions to Hyperledger Fabric, stage 3 loads history and runs the rules + risk scoring.</p>
+            <div class="code"><div class="code-head"><span class="lang">powershell</span><button class="copy-btn">Copy</button></div>
+            <pre><code># 1. Generate the enterprise demo dataset (17 customers, 28 txns, 348 history rows)
+docker compose exec backend python -m app.scripts.generate_enterprise_dataset --anchor 2026-07-25
+
+# 2. Load customers + transactions onto Hyperledger Fabric
+docker compose exec backend python -m app.scripts.seed_fabric
+
+# 3. Ingest historical data + run 8 rules + risk scoring into PostgreSQL
+docker compose exec backend python -m app.scripts.ingest_warehouse</code></pre></div>
+            <p style="font-size:13.5px;color:var(--text-mute)">Skip stage 1 to use the lightweight preserved seeds (2 customers, 5 transactions).</p>
+          </li>
+          <li>
+            <h3>Open the app</h3>
+            <p>Frontend dashboard → <code>http://localhost:3000</code> ·
+            Backend API → <code>http://localhost:8000</code> · Swagger → <code>http://localhost:8000/docs</code> ·
+            Gateway health → <code>http://localhost:3001/health</code>. Paste <code>0xseed002</code> /
+            <code>0xseed004</code> (always available) or a generated hash like
+            <code>0x7eaecc82757f...</code> into the search box.</p>
+          </li>
+        </ol>
+
+        <div class="callout tip"><b>Test the 23 curated records.</b> The enterprise dataset commits
+        <strong>23 investigatable transactions</strong> to Fabric, each engineered to fire a known
+        rule combination. List them all with:
+        <code>docker compose exec backend python -c "import json; m=json.load(open('sample_data/generated/enterprise_manifest.json')); [print(t['hash'], t['engineered_rules']) for t in m['fabric_demo_transactions']]"</code></div>
+
+        <h2>The whole thing, in one block</h2>
+        <div class="code"><div class="code-head"><span class="lang">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>git clone &lt;your-repo-url&gt; blockbusters-lbg-hack2026
+cd blockbusters-lbg-hack2026
+Copy-Item .env.example .env        # set GEMINI_API_KEY (optional)
+docker compose up -d --build
+docker compose exec backend python -m app.scripts.generate_enterprise_dataset --anchor 2026-07-25
+docker compose exec backend python -m app.scripts.seed_fabric
+docker compose exec backend python -m app.scripts.ingest_warehouse
+Start-Process http://localhost:3000</code></pre></div>
+
+        <div class="callout warn"><b>Gateway shows <code>connected: false</code>?</b> The Fabric network is still
+        booting or chaincode isn't deployed. The app still works fully offline from the sample
+        files, so you can demo and re-seed later. Full details in <code>SETUP.md</code>.</div>
+
+        <h2>Reset everything</h2>
+        <div class="code"><div class="code-head"><span class="lang">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code>docker compose down -v   # removes containers AND all data (db, ledger, model)
+docker compose up -d --build</code></pre></div>
+      </section>
+
+      <!-- ===== DEMO DATASET ===== -->
+      <section class="section" id="demodataset" data-title="Demo Dataset">
+        <div class="eyebrow">◆ Getting Started</div>
+        <h1>Enterprise Demo Dataset</h1>
+        <p class="lead">A deterministic, seed-based generator that creates realistic UK corporate banking data for compliance testing: 17 customers, 28 curated transactions, 348 historical records, and all 8 rule triggers.</p>
+
+        <h2>What's in the box</h2>
+        <div class="grid cols-2" style="margin-bottom:20px">
+          <div class="card"><strong>17 Customers</strong><br/>10 corporates (c003–c012) + 5 HNWIs (h001–h005) + 2 legacy seeds (c001, c002)</div>
+          <div class="card"><strong>28 On-Fabric Transactions</strong><br/>5 legacy seed txns + 23 curated rule-triggering scenarios with engineered_rules metadata</div>
+          <div class="card"><strong>348 Off-Chain History</strong><br/>2–3 months background transactions per customer; real ISO datetimes for accurate 30-day windowing</div>
+          <div class="card"><strong>Escrows &amp; POs</strong><br/>5 invoices + 3 commercial relationships; full settlement references and token details</div>
+        </div>
+
+        <h2>Deterministic generation</h2>
+        <p>The same seed always produces the same data. This is essential for:</p>
+        <ul>
+          <li><strong>Repeatability</strong>: Run the generator once, demo with the same hashes every time</li>
+          <li><strong>Testing</strong>: Known data means predictable rule outputs</li>
+          <li><strong>Reproducibility</strong>: Different team member, same seed → same customers &amp; transactions</li>
+        </ul>
+
+        <h2>Sample curated transactions (for demo lookup)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Hash</th><th>Customer</th><th>Triggered Rules</th><th>Risk Tier</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>0xseed002</code></td><td>ABC Ltd (c001)</td><td>R-01, R-03</td><td><span class="sev HIGH">HIGH</span></td><td>Off-hours cycling</td></tr>
+              <tr><td><code>0xseed004</code></td><td>ABC Ltd (c001)</td><td>R-02, R-04, R-05, R-08</td><td><span class="sev CRITICAL">CRITICAL</span></td><td>Multi-rule trigger (4 rules)</td></tr>
+              <tr><td><code>0x7eaecc82757f...</code></td><td>Meridian Property (c005)</td><td>R-01, R-02</td><td><span class="sev CRITICAL">CRITICAL</span></td><td>Off-hours + full-balance</td></tr>
+              <tr><td><code>0x0eb86bfde7a9...</code></td><td>Caledonia Legal (c006)</td><td>R-04, R-05, R-08</td><td><span class="sev CRITICAL">CRITICAL</span></td><td>Recon break + oracle + mint</td></tr>
+              <tr><td><code>0x29e07ac4d24d...</code></td><td>Albion Insurance (c011)</td><td>R-02</td><td><span class="sev CRITICAL">CRITICAL</span></td><td>Full-balance withdrawal</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-mute)"><strong>Note:</strong> Full hash list with engineered_rules per transaction is in <code>sample_data/generated/enterprise_manifest.json</code> after generation.</p>
+
+        <h2>Generation output files</h2>
+        <div class="code">
+          <div class="code-head"><span class="lang">plaintext</span><button class="copy-btn">Copy</button></div>
+          <pre><code>sample_data/
+├── client_registry.json                 # 17 customers (normalized with KYC, risk tier, segment, RM, wallets)
+├── scenarios/
+│   └── transactions.json                # 28 on-Fabric scenarios (hash → customer → rules)
+└── generated/
+    ├── warehouse_history.jsonl          # 348 off-chain history rows (JSONL format, one per line)
+    ├── enterprise_manifest.json         # Metadata: customers, accounts, wallets, fabric_demo_transactions list
+    └── demo_escrows.json                # 3 escrow records + 5 invoices for settlement context</code></pre>
+        </div>
+
+        <h2>Try it yourself</h2>
+        <ol class="steps" style="counter-reset:step-counter -1">
+          <li><code>cd backend && python -m app.scripts.generate_enterprise_dataset --anchor 2026-07-25</code></li>
+          <li>Open the app at <code>http://localhost:3000</code></li>
+          <li>Paste <code>0xseed002</code> or <code>0x7eaecc82757f...</code> into the search box</li>
+          <li>Observe the risk breakdown, triggered rules with evidence, and narrative</li>
+          <li>Change audience (e.g., <strong>Analyst</strong> vs <strong>Compliance Officer</strong>) to see different narrative tone</li>
+        </ol>
+      </section>
+
+      <!-- ===== CHANGELOG ===== -->
+      <section class="section" id="changelog" data-title="Changelog">
+        <div class="eyebrow">◆ Reference</div>
+        <h1>Changelog &amp; Versioning</h1>
+        <p class="lead">This site is versioned with the project using <strong>semantic versioning</strong>.
+        The badge in the header always shows the current docs version.</p>
+
+        <div class="grid cols-3" style="margin-bottom:10px">
+          <div class="card feature"><div class="ic" style="color:var(--critical);background:color-mix(in srgb,var(--critical) 14%,transparent)">M</div><h3>MAJOR</h3><p>Breaking architecture change (e.g. new blockchain network or data model).</p></div>
+          <div class="card feature"><div class="ic" style="color:var(--medium);background:color-mix(in srgb,var(--medium) 14%,transparent)">m</div><h3>MINOR</h3><p>New capability (e.g. audience-profile investigation flow).</p></div>
+          <div class="card feature"><div class="ic" style="color:var(--low);background:color-mix(in srgb,var(--low) 14%,transparent)">p</div><h3>PATCH</h3><p>Fixes, docs, small tweaks.</p></div>
+        </div>
+
+        <div class="callout tip"><b>How updates stay in sync.</b> When the project changes, bump
+        <code>DOCS_VERSION</code> and prepend an entry in <code>docs-site/assets/version.js</code> — the badge and this
+        page update automatically.</div>
+
+        <div id="changelogList"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>BlockVision — internal documentation.</span>
+    <span>Designed &amp; Developed by <strong>Team BlockBusters</strong> — LBG Reboot 2026</span>
+    <span id="footerVersion"></span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="assets/version.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

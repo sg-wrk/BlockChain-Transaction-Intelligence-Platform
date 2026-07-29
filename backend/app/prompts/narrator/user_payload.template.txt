@@ -1,0 +1,6 @@
+Analyze the formatted context below and write the requested audience-specific narrative.
+Only use evidence present in this context.
+Clearly separate facts from observations.
+If a statement cannot be proven from context, do not include it.
+
+{{formatted_context}}

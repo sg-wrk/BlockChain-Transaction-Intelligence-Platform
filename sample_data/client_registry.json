@@ -1,0 +1,672 @@
+[
+  {
+    "client_id": "c001",
+    "name": "ABC Ltd",
+    "wallet_address": "0x9f2a1c4b7e8d3f5a6b0c9d8e7f1a2b3c4d5e6f70",
+    "balance": 500000,
+    "daily_limit": 500000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Medium",
+    "segment": "Commercial",
+    "relationship_manager": "Priya Nair",
+    "expected_window_start": 9,
+    "expected_window_end": 17,
+    "expected_behaviour": {
+      "window_hours": [
+        9,
+        17
+      ],
+      "typical_amount_range": [
+        50000,
+        350000
+      ],
+      "typical_tx_per_day": [
+        1,
+        4
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0x5e1a2b3c4d5f6a7b8c9d0e1f2a3b4c5d6e7f8a90"
+      ],
+      "description": "Regular in-window corporate deposits; occasional supplier settlements."
+    }
+  },
+  {
+    "client_id": "c002",
+    "name": "Delta Partners",
+    "wallet_address": "0x7b3c5d9e1f2a4b6c8d0e2f4a6b8c0d2e4f6a8b10",
+    "balance": 220000,
+    "daily_limit": 250000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Low",
+    "segment": "Corporate",
+    "relationship_manager": "Tom Fraser",
+    "expected_window_start": 8,
+    "expected_window_end": 18,
+    "expected_behaviour": {
+      "window_hours": [
+        8,
+        18
+      ],
+      "typical_amount_range": [
+        80000,
+        260000
+      ],
+      "typical_tx_per_day": [
+        1,
+        3
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0x5e1a2b3c4d5f6a7b8c9d0e1f2a3b4c5d6e7f8a90"
+      ],
+      "description": "Steady corporate settlement flows within business hours."
+    }
+  },
+  {
+    "client_id": "c003",
+    "name": "Thornbridge Holdings PLC",
+    "wallet_address": "0x5382738c28f47e58f7c9cef29f48de382a709cb5",
+    "balance": 8500000,
+    "daily_limit": 4000000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Medium",
+    "segment": "Corporate",
+    "relationship_manager": "Priya Nair",
+    "expected_window_start": 8,
+    "expected_window_end": 18,
+    "entity_type": "PLC",
+    "companies_house_number": "04477201",
+    "sic_code": "64209 (Holding companies)",
+    "sector": "Corporate Group / Holding",
+    "primary_account_id": "c003-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        8,
+        18
+      ],
+      "typical_amount_range": [
+        200000,
+        1600000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0xa33f0d30378413d7f59a5617e5d6c59b5fb3d295"
+      ],
+      "description": "Corporate Group / Holding corporate flows within 08:00-18:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "c004",
+    "name": "Thornbridge Manufacturing Ltd",
+    "wallet_address": "0xe5d62e59a582b8f549aa973519392dfd5c3ec3a8",
+    "balance": 2200000,
+    "daily_limit": 900000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Low",
+    "segment": "Commercial",
+    "relationship_manager": "Tom Fraser",
+    "expected_window_start": 7,
+    "expected_window_end": 17,
+    "entity_type": "LTD",
+    "companies_house_number": "05512884",
+    "sic_code": "28490 (Machine tools)",
+    "sector": "Manufacturing",
+    "primary_account_id": "c004-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        7,
+        17
+      ],
+      "typical_amount_range": [
+        45000,
+        360000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0x534203f24242ee49b21ebe7613f59260e527de72"
+      ],
+      "description": "Manufacturing corporate flows within 07:00-17:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "c005",
+    "name": "Meridian Property Developments Ltd",
+    "wallet_address": "0x13ebf9be59f7aea2b1ee727b2ca2ee3ebdab540f",
+    "balance": 5000000,
+    "daily_limit": 3500000,
+    "token": "GBPT",
+    "kyc_status": "Enhanced",
+    "risk_tier": "High",
+    "segment": "Commercial",
+    "relationship_manager": "Sofia Rossi",
+    "expected_window_start": 9,
+    "expected_window_end": 17,
+    "entity_type": "LTD",
+    "companies_house_number": "07781233",
+    "sic_code": "41100 (Development of building projects)",
+    "sector": "Property Development",
+    "primary_account_id": "c005-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        9,
+        17
+      ],
+      "typical_amount_range": [
+        175000,
+        1400000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0x9362f840bd0ba9412738bb91221e3f07eb7b99ce"
+      ],
+      "description": "Property Development corporate flows within 09:00-17:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "c006",
+    "name": "Caledonia Legal LLP",
+    "wallet_address": "0xc7b623e1914036431d32379a1700ac9bec17af49",
+    "balance": 3400000,
+    "daily_limit": 1500000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Medium",
+    "segment": "Commercial",
+    "relationship_manager": "Priya Nair",
+    "expected_window_start": 9,
+    "expected_window_end": 18,
+    "entity_type": "LLP",
+    "companies_house_number": "OC401882",
+    "sic_code": "69102 (Solicitors)",
+    "sector": "Legal Services",
+    "primary_account_id": "c006-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        9,
+        18
+      ],
+      "typical_amount_range": [
+        75000,
+        600000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0x871098e1de79236613e8263d4f4e2f8c1d3ede38"
+      ],
+      "description": "Legal Services corporate flows within 09:00-18:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "c007",
+    "name": "Sterling Asset Management Ltd",
+    "wallet_address": "0x897450480191fd0e78418396c733099bd33ef9db",
+    "balance": 12000000,
+    "daily_limit": 6000000,
+    "token": "GBPT",
+    "kyc_status": "Enhanced",
+    "risk_tier": "High",
+    "segment": "Institutional",
+    "relationship_manager": "Marcus Bell",
+    "expected_window_start": 7,
+    "expected_window_end": 19,
+    "entity_type": "LTD",
+    "companies_house_number": "06612907",
+    "sic_code": "66300 (Fund management)",
+    "sector": "Investment / Fund Management",
+    "primary_account_id": "c007-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        7,
+        19
+      ],
+      "typical_amount_range": [
+        300000,
+        2400000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0xc13e552e12bf4c8eaa2f615835c86d9e15f80146"
+      ],
+      "description": "Investment / Fund Management corporate flows within 07:00-19:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "c008",
+    "name": "Brightwave Technologies Ltd",
+    "wallet_address": "0x463c4158e4b4f9dde6e7ea82e222ab981505156a",
+    "balance": 1600000,
+    "daily_limit": 700000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Medium",
+    "segment": "Commercial",
+    "relationship_manager": "Tom Fraser",
+    "expected_window_start": 9,
+    "expected_window_end": 18,
+    "entity_type": "LTD",
+    "companies_house_number": "09912045",
+    "sic_code": "62012 (Business software development)",
+    "sector": "Technology",
+    "primary_account_id": "c008-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        9,
+        18
+      ],
+      "typical_amount_range": [
+        35000,
+        280000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0x3b1fbc5a943fe748f575a92f92726fa9f4947d4f"
+      ],
+      "description": "Technology corporate flows within 09:00-18:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "c009",
+    "name": "Harbour Logistics Group Ltd",
+    "wallet_address": "0xf0b570d16e1f490e0daf33b4a1194c9084753953",
+    "balance": 2800000,
+    "daily_limit": 1200000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Medium",
+    "segment": "Commercial",
+    "relationship_manager": "Sofia Rossi",
+    "expected_window_start": 6,
+    "expected_window_end": 20,
+    "entity_type": "LTD",
+    "companies_house_number": "03349871",
+    "sic_code": "49410 (Freight transport by road)",
+    "sector": "Logistics",
+    "primary_account_id": "c009-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        6,
+        20
+      ],
+      "typical_amount_range": [
+        60000,
+        480000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0x00efa09fd3ae98ddc6646d8907d414eb33dd1a51"
+      ],
+      "description": "Logistics corporate flows within 06:00-20:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "c010",
+    "name": "Northgate Healthcare Trust",
+    "wallet_address": "0xd6c18501950a6f7934988307c89b91426a2934c0",
+    "balance": 6500000,
+    "daily_limit": 2000000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Low",
+    "segment": "Public Sector",
+    "relationship_manager": "Marcus Bell",
+    "expected_window_start": 8,
+    "expected_window_end": 18,
+    "entity_type": "Trust",
+    "companies_house_number": "RC000914",
+    "sic_code": "86101 (Hospital activities)",
+    "sector": "Healthcare / Public Sector",
+    "primary_account_id": "c010-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        8,
+        18
+      ],
+      "typical_amount_range": [
+        100000,
+        800000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0xaab923d7fa77e33f2c55141c0ba7f04f790ddc68"
+      ],
+      "description": "Healthcare / Public Sector corporate flows within 08:00-18:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "c011",
+    "name": "Albion Insurance PLC",
+    "wallet_address": "0xef8a51ee1a42afd1fe8d30a56ce92828fc784e59",
+    "balance": 15000000,
+    "daily_limit": 5000000,
+    "token": "GBPT",
+    "kyc_status": "Enhanced",
+    "risk_tier": "Medium",
+    "segment": "Institutional",
+    "relationship_manager": "Priya Nair",
+    "expected_window_start": 8,
+    "expected_window_end": 18,
+    "entity_type": "PLC",
+    "companies_house_number": "02201455",
+    "sic_code": "65120 (Non-life insurance)",
+    "sector": "Insurance",
+    "primary_account_id": "c011-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        8,
+        18
+      ],
+      "typical_amount_range": [
+        250000,
+        2000000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0x3e19eefb468fef0d4cbd3cbb8636ceaeeb73f09d"
+      ],
+      "description": "Insurance corporate flows within 08:00-18:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "c012",
+    "name": "Kingsway Retail Ltd",
+    "wallet_address": "0x48604ad7f874d8225bed102d04ce5664bbcd303d",
+    "balance": 3100000,
+    "daily_limit": 1400000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Medium",
+    "segment": "Commercial",
+    "relationship_manager": "Tom Fraser",
+    "expected_window_start": 7,
+    "expected_window_end": 21,
+    "entity_type": "LTD",
+    "companies_house_number": "04998120",
+    "sic_code": "47190 (Retail sale in non-specialised stores)",
+    "sector": "Retail Chain",
+    "primary_account_id": "c012-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        7,
+        21
+      ],
+      "typical_amount_range": [
+        70000,
+        560000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40",
+        "0xdbda884e5b2798a464b16b45c4fb6f8b3f8f7095"
+      ],
+      "description": "Retail Chain corporate flows within 07:00-21:00; regular supplier settlements and treasury activity."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "h001",
+    "name": "Jonathan Ashcroft",
+    "wallet_address": "0x093a56e2807992df8f5e837fc2aedad2f16ce4cf",
+    "balance": 4200000,
+    "daily_limit": 1000000,
+    "token": "GBPT",
+    "kyc_status": "Enhanced",
+    "risk_tier": "Medium",
+    "segment": "Private / Executive",
+    "relationship_manager": "Priya Nair",
+    "expected_window_start": 7,
+    "expected_window_end": 20,
+    "entity_type": "Individual (HNWI)",
+    "role": "Group CEO",
+    "affiliations": [
+      {
+        "company_id": "c003",
+        "role": "Chief Executive & Director"
+      },
+      {
+        "company_id": "c004",
+        "role": "Director"
+      }
+    ],
+    "primary_account_id": "h001-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        7,
+        20
+      ],
+      "typical_amount_range": [
+        50000,
+        500000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40"
+      ],
+      "description": "Group CEO personal wealth flows; investment settlements and distributions."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "h002",
+    "name": "Priya Raman",
+    "wallet_address": "0x9b3dbb393b2b0dc4a1fc4870461bd146805446ad",
+    "balance": 2600000,
+    "daily_limit": 750000,
+    "token": "GBPT",
+    "kyc_status": "Enhanced",
+    "risk_tier": "Medium",
+    "segment": "Private / Executive",
+    "relationship_manager": "Marcus Bell",
+    "expected_window_start": 8,
+    "expected_window_end": 19,
+    "entity_type": "Individual (HNWI)",
+    "role": "Chief Financial Officer",
+    "affiliations": [
+      {
+        "company_id": "c007",
+        "role": "CFO & Authorised Signatory"
+      }
+    ],
+    "primary_account_id": "h002-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        8,
+        19
+      ],
+      "typical_amount_range": [
+        37500,
+        375000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40"
+      ],
+      "description": "Chief Financial Officer personal wealth flows; investment settlements and distributions."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "h003",
+    "name": "David Whitmore",
+    "wallet_address": "0xa236a6889ea9cf3cd8a83e736134588970912a23",
+    "balance": 9800000,
+    "daily_limit": 2500000,
+    "token": "GBPT",
+    "kyc_status": "Enhanced",
+    "risk_tier": "High",
+    "segment": "Private / UHNW",
+    "relationship_manager": "Sofia Rossi",
+    "expected_window_start": 9,
+    "expected_window_end": 17,
+    "entity_type": "Individual (HNWI)",
+    "role": "Beneficial Owner",
+    "affiliations": [
+      {
+        "company_id": "c005",
+        "role": "Beneficial Owner (75%) & Director"
+      }
+    ],
+    "primary_account_id": "h003-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        9,
+        17
+      ],
+      "typical_amount_range": [
+        125000,
+        1250000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40"
+      ],
+      "description": "Beneficial Owner personal wealth flows; investment settlements and distributions."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "h004",
+    "name": "Eleanor Voss",
+    "wallet_address": "0xc94a3ff7822954f543153979d9d7ee44efceb2c5",
+    "balance": 1400000,
+    "daily_limit": 500000,
+    "token": "GBPT",
+    "kyc_status": "Verified",
+    "risk_tier": "Low",
+    "segment": "Private / Trustee",
+    "relationship_manager": "Marcus Bell",
+    "expected_window_start": 9,
+    "expected_window_end": 17,
+    "entity_type": "Individual (HNWI)",
+    "role": "Trustee",
+    "affiliations": [
+      {
+        "company_id": "c010",
+        "role": "Chair of Trustees"
+      }
+    ],
+    "primary_account_id": "h004-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        9,
+        17
+      ],
+      "typical_amount_range": [
+        25000,
+        250000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40"
+      ],
+      "description": "Trustee personal wealth flows; investment settlements and distributions."
+    },
+    "generated": true
+  },
+  {
+    "client_id": "h005",
+    "name": "Alexander Kingsley",
+    "wallet_address": "0x8ca1e61ea65890197322d090ac975385c55ccce8",
+    "balance": 22000000,
+    "daily_limit": 5000000,
+    "token": "GBPT",
+    "kyc_status": "Enhanced",
+    "risk_tier": "High",
+    "segment": "Private / Family Office",
+    "relationship_manager": "Marcus Bell",
+    "expected_window_start": 8,
+    "expected_window_end": 18,
+    "entity_type": "Individual (HNWI)",
+    "role": "Family Office Principal",
+    "affiliations": [
+      {
+        "company_id": "c007",
+        "role": "Family Office Client & Investor"
+      }
+    ],
+    "primary_account_id": "h005-A1",
+    "expected_behaviour": {
+      "window_hours": [
+        8,
+        18
+      ],
+      "typical_amount_range": [
+        250000,
+        2500000
+      ],
+      "typical_tx_per_day": [
+        1,
+        5
+      ],
+      "known_counterparties": [
+        "0xda1a0f5e7b9c3d1f2a4b6c8d0e2f4a6b8c0d2e40"
+      ],
+      "description": "Family Office Principal personal wealth flows; investment settlements and distributions."
+    },
+    "generated": true
+  }
+]
